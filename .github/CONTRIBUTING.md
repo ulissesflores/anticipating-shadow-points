@@ -63,6 +63,7 @@ Scopes commonly used: `plugin`, `skill`, `kernel`, `runner`, `evals`, `templates
 5. **For methodology changes**: PR description explains the failure mode it addresses + which Iron Law (if any) is affected.
 6. **For evals**: input + expected shadow points + acceptance criterion, following the format in `plugins/anticipating-shadow-points/skills/anticipating-shadow-points/evals/01-supabase-migration.md`.
 7. **For translations**: structural parallelism with the English source; PR description states "native speaker review" status.
+8. **Tests for new functionality**: a new script, benchmark module, check or published number comes with a test in `tests/` or `benchmark/tests/`, added in the same PR; CI runs both suites on every PR.
 
 ## Iron Laws apply to contributors too
 
