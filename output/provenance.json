@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256 over canonical JSON (sorted keys, UTF-8, no whitespace)",
-  "chain_hash": "472110ce9c34eec8cc90546baec3cdaaedee7b5dc501b46f3f1f927841ce03df",
+  "chain_hash": "d115565a622865d2f8703bd4a672894f571a3cfa4cbce092252e941cb4d71f17",
   "informational_not_hashed": {
     "files": [
       {
@@ -328,7 +328,7 @@
         "sha256": "5c8cf1fcf451969e3dee5cfd605c83588285eb7569db50599eb5c81b96eb68fe"
       }
     ],
-    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "platform": "macOS-26.7.5-arm64-arm-64bit",
     "python": "3.12.12"
   },
   "leaves": {
@@ -7425,7 +7425,191 @@
         },
         {
           "path": "data/README.md",
-          "sha256": "73848be6cfcc716fee07299e28cf117c66e63ef044cc40e99f80b703d15fbf5e"
+          "sha256": "e27a53a4bac0e748a13b776e4bdeb57c5eb280d970264a144de5809b29e7b156"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/AMENDMENTS.md",
+          "sha256": "e3f8fdf336be320cbcdd9086f054673a196928aad01944607930658a32a2fe32"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/LABELS.json",
+          "sha256": "b520cd56eadb12007940bdc78c2dc73991c437fb42ed8cac065b2960e8ce7aec"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/frozen/FROZEN.sha256",
+          "sha256": "4084f4026b3bd25f6a4798c02a86a9c2599ace658bb78df69f5ea728f6ca1d3e"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/frozen/PROMPTS.json",
+          "sha256": "7465828a4a28cf5e18dee53e34de4ac664e519dfaba0b08481537375536cb30c"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/frozen/PROTOCOL.md",
+          "sha256": "7f52683be4c4508c2825b5f52b9c55d078cf5a2124cd4d54ee4b2c51823b5ccd"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/frozen/SOURCE-READING.md",
+          "sha256": "f5d8860185b0621a520f6ea4c501bd2c84605d75dff8341ae496ae55587613cf"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/frozen/run_probes.py",
+          "sha256": "6f2a8cac45cc7423fcdd5c71b2c0f36e669dba37b79a80feeee0aa74a7181af3"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/frozen/verdict.py",
+          "sha256": "31ab131cbec84d385cc9f2aa78295d3910cd252115d988a2fe32e12d6ffb1fd1"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/posthoc/envelope_diff.py",
+          "sha256": "d4991a79e2d8032fd0097ede47e21dd7f942491934216495f4a94bffe76cfb2f"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/posthoc/envelope_diff_amended.py",
+          "sha256": "3a68cea9da2429d7f3c053729129f98ca9d5d2ab16bad22a3f53a5c4d0e9e1fd"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/posthoc/make_public.py",
+          "sha256": "a06c664fcc4a6e91a9bb8a0c49696386325bc3b465c316ebd8884aa7fef1e972"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/probes.json",
+          "sha256": "534621ccda6ad01c015c8708c27d9a3d2cd34e77f291a3ab5a813fa475b3bd85"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/run_probes.py",
+          "sha256": "4e2069fa46398332956a28ccca47f2006432ddb7a8bab5c02c5b823ed8d83e63"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-1.sha256",
+          "sha256": "2c3613e0f82be11e6c076149ac1c73b9cc0f264539999afc977c693eb575b0f8"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-1.sha256.ots",
+          "sha256": "1ed718ca0ed0f01fb4d70f6b7b02a082e467f315343f155cc20344e3f2c17e4b"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-1.sha256.tsq",
+          "sha256": "71eee5f0218ca2589299009c05ac5c3c88f61b12e84a364f40abbc89954abfc3"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-1.sha256.tsr",
+          "sha256": "3af9d408449b4b3022ad1b22180c81cb99afe501ecabc4bd47dbac46d7245353"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-2.sha256",
+          "sha256": "ecab7c8a024d43abf6c9d8d015dfae69bc8d4a26478a686667d5d100807b1f26"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-2.sha256.ots",
+          "sha256": "9010132428f7295cba3ec2e9397c8b15da5a39c3cf6f60f7d4387f905d722d37"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-2.sha256.tsq",
+          "sha256": "31f45a5733df2372e9dc2e7f2610af370c1e802a35d93886afef0a5c0f500e58"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-2.sha256.tsr",
+          "sha256": "acf65a41cf5eef58b2d704bc94b64f2689b26a03a0e8638dc318217a37653bcf"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-3.sha256",
+          "sha256": "1b1f2b2dd284131028b09a32165c8d8d18bd17311ce3c340f817d8364d30f285"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-3.sha256.ots",
+          "sha256": "4827120565a9a139f71bcca9a8ed020937de5722c9408670744837f8298b1833"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-3.sha256.tsq",
+          "sha256": "3af66ffd69f62b7330b4a1756d38bae7ef20864009b8b15343e3ede1cd412614"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-3.sha256.tsr",
+          "sha256": "38eb014a6c34728c2d40ee202680159e27e7561cb8e0a5f2682cef52b73f76b5"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-4.sha256",
+          "sha256": "cfbd0cb2f77943914938783af7379de365e6533ca3c8864ef211cf2f8c0b29d3"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-4.sha256.ots",
+          "sha256": "92b4b9a5cdf4ddf0c5f83f4c2e2526ea0b376b1be5e42bd633c5b5a463e3309e"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-4.sha256.tsq",
+          "sha256": "2d21333bfb001f74633b9299c23973baba9acfef8cd8f1237b9da4a1eaf48f6b"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-4.sha256.tsr",
+          "sha256": "8d5d6e949ee58031967bc7e09487dacac1e77cd14e33f766a351c03b34b26210"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-5.sha256",
+          "sha256": "d28d7edd52d77622cec8cbe96c9b13f80f11081950218be628fc1e5ffb701d66"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-5.sha256.ots",
+          "sha256": "dc13b019d2c4c3cd5147c5ffc8ba75107fab6656f4182b61e18ba25e1fcddbdb"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-5.sha256.tsq",
+          "sha256": "a826f379950261e3a0b67ec40311c0de5a57ed82c1c27c00888076099994b7f3"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-5.sha256.tsr",
+          "sha256": "dcd8844a23629733a8914ecd7e06e87836921b2d3ced81d6d32ffa7d7fc04a98"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-6.sha256",
+          "sha256": "da21792788eb9ac1ef28e87cfcd8491f95b4bc4b9138799f4d04f6a24201a986"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-6.sha256.ots",
+          "sha256": "8326bd688650d6fbdab54a8d104ff8f65cf6577f17626159885d9dec8101e97e"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-6.sha256.tsq",
+          "sha256": "49449c2106812c9222032ce1174b2805dbbef5ab4f17b5ee88d71833d0c21508"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-6.sha256.tsr",
+          "sha256": "7da485353ac1a47b8da9b2196d35831fb58c5151a3ae4f5e45f8c90e8757fc64"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-7.sha256",
+          "sha256": "580d806daabba657e162fbaadc48e51e45573efa2de42a5e8de7e16d7144743a"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-7.sha256.ots",
+          "sha256": "6cf52ea95db58b2e79194e48749004b1dde2e70de2de4f6b29bdcc60037a964e"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-7.sha256.tsq",
+          "sha256": "bcaa3c1efab91dc1ea9c8fc6875a9a9c7e60bf09976d998fbca4d508d525fedd"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/AMENDMENT-7.sha256.tsr",
+          "sha256": "5bf9b5d4b695f49ef122b4f852d950c699da29e5200d0b397367b6b4bec9d036"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/FROZEN.sha256.ots",
+          "sha256": "ab10a04c99e63f92572658b7944d29571c0c1fad89775061073a16c1b6fd2c38"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/FROZEN.sha256.tsq",
+          "sha256": "33e71ce7719035ec784889245b84cf0fc44babaeeff06ce3e382063e3b3f5738"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/FROZEN.sha256.tsr",
+          "sha256": "da4de290ae652c56aeadaffddd4fb2d731dd83ae3ffda8c76980bd05fa750bd4"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/freetsa-cacert.pem",
+          "sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438"
+        },
+        {
+          "path": "data/mechanism-audit-2026-12-21/timestamps/freetsa-tsa.crt",
+          "sha256": "8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467"
         },
         {
           "path": "data/spike-2026-07-08/CODEBOOK.md",
@@ -7444,7 +7628,7 @@
           "sha256": "092db9db9fb8f11236e4c91d03a0660d22fd983506f0c353053966362ef90624"
         }
       ],
-      "leaf_sha256": "2d7a8715001606086173698b26550823b49c3e3efc65fbfa3d3366f74240e8f3"
+      "leaf_sha256": "1ab5f25b4b2aa65585e6e80e8f3de0aa8c9d965f5ea21f29aa125e31c0e31eb2"
     },
     "frozen_inputs": {
       "files": [
@@ -9123,6 +9307,10 @@
           "sha256": "4868876cd9ee0035d9eef4f742775cacbe866766d63ed6091df0665cc8007833"
         },
         {
+          "path": "tests/test_mechanism_audit.py",
+          "sha256": "3f4a2ac121f8ea492e9a43847207debd38f30923a351b948a72259bdcd995cdb"
+        },
+        {
           "path": "tests/test_metadata.py",
           "sha256": "ea822f23431eeb037f2275a9f1cb79271bc3bab0caa487cbb6ec6f96763cfa97"
         },
@@ -9163,7 +9351,7 @@
           "sha256": "9258169f45333d136eb68f31b207bf9b4e965a37756cc71a2ae185b7d21942a9"
         }
       ],
-      "leaf_sha256": "04b6f07cf6d39b7d9500201f8335cbf1eb676acfc3421b1cfc7682db9f221b5d"
+      "leaf_sha256": "9bb7deb51783db600e043db848d555c55e4b07b87194189766ba398ad3c0bfd3"
     }
   },
   "schema": 1

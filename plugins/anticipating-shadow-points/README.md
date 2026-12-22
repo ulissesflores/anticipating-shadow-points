@@ -61,7 +61,7 @@ The pre-mortem and the independent check rest on published evidence: prospective
 
 - Repository and replication package: <https://github.com/ulissesflores/anticipating-shadow-points>
 - *ASP: an operational pre-mortem skill for LLM coding agents*, whitepaper: <https://doi.org/10.5281/zenodo.24410420>
-- *Graceful refusals as unsignalled failures*, technical note on the `claude -p` exit code: <https://doi.org/10.5281/zenodo.24410426>
+- *Graceful refusals as unsignalled failures*, technical note on the `claude -p` exit code: <https://doi.org/10.5281/zenodo.24065934>
 - *One sentence before the plan*, pre-registered confirmatory study of the one-sentence request: <https://doi.org/10.5281/zenodo.24410437>
 
 Both reports come in English, Portuguese, Spanish and Italian.

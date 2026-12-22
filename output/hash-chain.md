@@ -1,15 +1,15 @@
 # Hash chain
 
-**chain_hash** `472110ce9c34eec8cc90546baec3cdaaedee7b5dc501b46f3f1f927841ce03df`
+**chain_hash** `d115565a622865d2f8703bd4a672894f571a3cfa4cbce092252e941cb4d71f17`
 
 Recompute with `python make_provenance.py --verify`.
 
 | Leaf | Files | leaf_sha256 |
 |---|---|---|
 | code | 30 | `8541747790040e1bbeff3297abc869384fcf2e66d674dadbdc61e1e4633272c1` |
-| tests | 13 | `04b6f07cf6d39b7d9500201f8335cbf1eb676acfc3421b1cfc7682db9f221b5d` |
+| tests | 14 | `9bb7deb51783db600e043db848d555c55e4b07b87194189766ba398ad3c0bfd3` |
 | frozen_inputs | 406 | `e867e6802d3350f911f2a1f0bcf456a3291923184d71bb9651da801296896467` |
-| data | 1746 | `2d7a8715001606086173698b26550823b49c3e3efc65fbfa3d3366f74240e8f3` |
+| data | 1792 | `1ab5f25b4b2aa65585e6e80e8f3de0aa8c9d965f5ea21f29aa125e31c0e31eb2` |
 | results | 7 | `98814a502aa6a553f8c9203b1273ccec7ee2f6a260c8a777e3b60329b65abfda` |
 
 ## Informational (NOT hashed)

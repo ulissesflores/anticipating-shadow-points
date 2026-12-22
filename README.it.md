@@ -11,7 +11,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-yellow.svg)](LICENSE)
 [![Papers and data: CC BY 4.0](https://img.shields.io/badge/papers%20%26%20data-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![tests](https://img.shields.io/badge/tests-109_passing-brightgreen.svg)](tests/)
+[![tests](https://img.shields.io/badge/tests-120_passing-brightgreen.svg)](tests/)
 [![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-blueviolet.svg)](output/hash-chain.md)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/anticipating-shadow-points/blob/main/colab/replication.ipynb)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange.svg)](#installazione)
@@ -54,7 +54,7 @@
 | Articolo | DOI | PDF (DOCX accanto) |
 |---|---|---|
 | *ASP: una skill operativa di pre-mortem per agenti di programmazione basati su LLM — un resoconto di esperienza*, whitepaper, versione 2.4 | [10.5281/zenodo.24410420](https://doi.org/10.5281/zenodo.24410420) | **[it](docs/paper/asp-preprint.it.pdf)** (altre edizioni: [en](docs/paper/asp-preprint.en.pdf) · [pt-BR](docs/paper/asp-preprint.pt-BR.pdf) · [es](docs/paper/asp-preprint.es.pdf)) |
-| *Rifiuti garbati come fallimenti non segnalati: caratterizzazione della semantica del codice di uscita di claude -p nei rifiuti dell'agente*, nota tecnica, versione 2.4 | [10.5281/zenodo.24410426](https://doi.org/10.5281/zenodo.24410426) | **[it](docs/paper/graceful-refusals.it.pdf)** (altre edizioni: [en](docs/paper/graceful-refusals.en.pdf) · [pt-BR](docs/paper/graceful-refusals.pt-BR.pdf) · [es](docs/paper/graceful-refusals.es.pdf)) |
+| *Rifiuti garbati come fallimenti non segnalati: caratterizzazione della semantica del codice di uscita di claude -p nei rifiuti dell'agente*, nota tecnica, versione 2.5 | [10.5281/zenodo.24065934](https://doi.org/10.5281/zenodo.24065934) | **[it](docs/paper/graceful-refusals.it.pdf)** (altre edizioni: [en](docs/paper/graceful-refusals.en.pdf) · [pt-BR](docs/paper/graceful-refusals.pt-BR.pdf) · [es](docs/paper/graceful-refusals.es.pdf)) |
 | *Una frase prima del piano: uno studio confermativo pre-registrato del pre-mortem come prompt negli agenti di programmazione basati su LLM*, rapporto tecnico, versione 1.0 | [10.5281/zenodo.24410437](https://doi.org/10.5281/zenodo.24410437) | **[it](docs/paper/one-sentence-premortem.it.pdf)** (altre edizioni: [en](docs/paper/one-sentence-premortem.en.pdf) · [pt-BR](docs/paper/one-sentence-premortem.pt-BR.pdf) · [es](docs/paper/one-sentence-premortem.es.pdf)) |
 
 Tutti e tre sono rapporti tecnici, non sottoposti a revisione paritaria, ciascuno con un proprio record su Zenodo. I sorgenti Markdown sono in [`paper/`](paper/) e lo SHA-256 di ogni edizione in [`paper/PAPER-SHA256.txt`](paper/PAPER-SHA256.txt). I lettori di ebraico possono usare l'edizione inglese.
@@ -318,8 +318,8 @@ Per citare un articolo, usa il suo DOI:
   title       = {Graceful Refusals as Unsignalled Failures: Characterising claude -p Exit-Code Semantics on Agent Declines},
   year        = {2026},
   institution = {Codex Hash Research Laboratory},
-  type        = {Technical note, version 2.4},
-  doi         = {10.5281/zenodo.24410426}
+  type        = {Technical note, version 2.5},
+  doi         = {10.5281/zenodo.24065934}
 }
 
 @techreport{flores_one_sentence_2026,

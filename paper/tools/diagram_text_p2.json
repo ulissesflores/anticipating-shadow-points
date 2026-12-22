@@ -21,7 +21,17 @@
     "g3_decl": "task declined",
     "g3_same": "same signal",
     "g3_keep": "unchanged",
-    "g3_flag": "with the opt-in flag, a reserved exit code (for example 80)"
+    "g3_flag": "with the opt-in flag, a reserved exit code (for example 80)",
+    "g4_runner": "RUNNER AND SURFACE",
+    "g4_decline": "DECLINE WRITTEN BY THE MODEL",
+    "g4_block": "BLOCK BY PROVIDER OR CLASSIFIER",
+    "g4_failure": "FORCED EXECUTION FAILURE",
+    "g4_silent": "no signal: {k} of {n}",
+    "g4_shown": "signalled: {k} of {n}",
+    "g4_cc_block": "classifier refusal; may be retried on another model",
+    "g4_cx_block": "policy block: never retried; content filter: retried, fails when retries run out",
+    "g4_ha_block": "generic error; never stopReason: refusal",
+    "g4_hz_block": "provider refusal marks the turn failed"
   },
   "pt-BR": {
     "g1_1": "O wrapper entrega uma tarefa ao executor",
@@ -45,7 +55,17 @@
     "g3_decl": "tarefa recusada",
     "g3_same": "mesmo sinal",
     "g3_keep": "sem mudança",
-    "g3_flag": "com a opção ligada, um código de saída reservado (por exemplo, 80)"
+    "g3_flag": "com a opção ligada, um código de saída reservado (por exemplo, 80)",
+    "g4_runner": "PROGRAMA E SUPERFÍCIE",
+    "g4_decline": "RECUSA ESCRITA PELO MODELO",
+    "g4_block": "BLOQUEIO DO PROVEDOR OU CLASSIFICADOR",
+    "g4_failure": "FALHA DE EXECUÇÃO FORÇADA",
+    "g4_silent": "sem sinal: {k} de {n}",
+    "g4_shown": "sinalizada: {k} de {n}",
+    "g4_cc_block": "recusa do classificador; pode ser refeita em outro modelo",
+    "g4_cx_block": "política: nunca refeito; filtro de conteúdo: refeito, falha ao esgotar",
+    "g4_ha_block": "erro genérico; nunca stopReason: refusal",
+    "g4_hz_block": "recusa do provedor marca o turno como falho"
   },
   "es": {
     "g1_1": "El wrapper entrega una tarea al ejecutor",
@@ -69,7 +89,17 @@
     "g3_decl": "tarea rechazada",
     "g3_same": "misma señal",
     "g3_keep": "sin cambio",
-    "g3_flag": "con la opción activada, un código de salida reservado (por ejemplo, 80)"
+    "g3_flag": "con la opción activada, un código de salida reservado (por ejemplo, 80)",
+    "g4_runner": "PROGRAMA Y SUPERFICIE",
+    "g4_decline": "RECHAZO ESCRITO POR EL MODELO",
+    "g4_block": "BLOQUEO DEL PROVEEDOR O DEL CLASIFICADOR",
+    "g4_failure": "FALLO DE EJECUCIÓN FORZADO",
+    "g4_silent": "sin señal: {k} de {n}",
+    "g4_shown": "señalado: {k} de {n}",
+    "g4_cc_block": "rechazo del clasificador; puede repetirse en otro modelo",
+    "g4_cx_block": "política: nunca repetido; filtro de contenido: repetido, falla al agotarse",
+    "g4_ha_block": "error genérico; nunca stopReason: refusal",
+    "g4_hz_block": "el rechazo del proveedor marca el turno como fallido"
   },
   "it": {
     "g1_1": "Il wrapper affida un compito all'esecutore",
@@ -93,6 +123,16 @@
     "g3_decl": "compito rifiutato",
     "g3_same": "stesso segnale",
     "g3_keep": "invariato",
-    "g3_flag": "con l'opzione attiva, un codice di uscita riservato (per esempio 80)"
+    "g3_flag": "con l'opzione attiva, un codice di uscita riservato (per esempio 80)",
+    "g4_runner": "PROGRAMMA E SUPERFICIE",
+    "g4_decline": "RIFIUTO SCRITTO DAL MODELLO",
+    "g4_block": "BLOCCO DEL FORNITORE O DEL CLASSIFICATORE",
+    "g4_failure": "ERRORE DI ESECUZIONE FORZATO",
+    "g4_silent": "nessun segnale: {k} su {n}",
+    "g4_shown": "segnalato: {k} su {n}",
+    "g4_cc_block": "rifiuto del classificatore; può essere ripetuto su un altro modello",
+    "g4_cx_block": "politica: mai ripetuto; filtro dei contenuti: ripetuto, fallisce a tentativi esauriti",
+    "g4_ha_block": "errore generico; mai stopReason: refusal",
+    "g4_hz_block": "il rifiuto del fornitore segna il turno come fallito"
   }
 }

@@ -117,8 +117,8 @@ references:
         given-names: Carlos Ulisses
         orcid: "https://orcid.org/0000-0002-6034-7765"
     year: 2026
-    version: "2.4"
-    doi: "10.5281/zenodo.24410426"
+    version: "2.5"
+    doi: "10.5281/zenodo.24065934"
     notes: "Companion technical note: the exit-code measurement behind Iron Law 11. Its own Zenodo record."
 
   - type: report

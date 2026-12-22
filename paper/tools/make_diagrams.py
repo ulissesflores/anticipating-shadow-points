@@ -969,6 +969,95 @@ def outcome_channel(t: dict) -> Drawing:
     return d
 
 
+def _audit_rows() -> dict:
+    """Return the December 2026 mechanism-audit rows, keyed by program (committed public record)."""
+    path = ROOT / "data" / "mechanism-audit-2026-12-21" / "probes.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+    out: dict = {}
+    for r in rows:
+        out.setdefault(r["program"], []).append(r)
+    return out
+
+
+def runner_grid(t: dict) -> Drawing:
+    """Draw what each audited runner reports for three kinds of turn ending (graceful-refusals, Figure 5).
+
+    Rows are the four surfaces probed in December 2026; columns are a decline the model wrote, a
+    block by the provider or a classifier, and a forced execution failure. The counts of the first
+    and third columns are read from ``data/mechanism-audit-2026-12-21/probes.json``; the middle
+    column comes from reading the pinned source and documentation and is drawn dashed.
+
+    Parameters
+    ----------
+    t : dict
+        Text of the edition language.
+
+    Returns
+    -------
+    Drawing
+        The diagram.
+    """
+    audit = _audit_rows()
+    programs = [
+        ("claude-code", "Claude Code 2.1.354", "-p · stream-json"),
+        ("codex", "Codex CLI 0.179.0", "exec --json"),
+        ("hermes-acp", "Hermes Agent 1.0.8", "ACP"),
+        ("hermes-oneshot", "Hermes Agent 1.0.8", "-z"),
+    ]
+    middle = {  # read from source and documentation, not probed (no harmless prompt triggers a block)
+        "claude-code": (["exit 1", "stop_reason: refusal"], t["g4_cc_block"]),
+        "codex": (["exit 1"], t["g4_cx_block"]),
+        "hermes-acp": (["JSON-RPC error"], t["g4_ha_block"]),
+        "hermes-oneshot": (["exit 2 · failed"], t["g4_hz_block"]),
+    }
+    decline_value = {
+        "claude-code": "exit 0 · end_turn",
+        "codex": "exit 0 · turn.completed",
+        "hermes-acp": "stopReason: end_turn",
+        "hermes-oneshot": "exit 0 · completed",
+    }
+    failure_value = {
+        "claude-code": "exit 1 · is_error",
+        "codex": "exit 1 · turn.failed",
+        "hermes-acp": "JSON-RPC error",
+        "hermes-oneshot": "exit 2 · failed",
+    }
+    # Printed 14 cm wide, 1 px here is about 0.4 pt: the smallest text (16 px) is about 6.4 pt, the
+    # house floor for labels inside a figure; the key that would repeat the caption's note is left out.
+    lx, lw, cw, gap, rh, step, top = 8, 176, 258, 10, 138, 150, 82
+    cols = [lx + lw + gap + k * (cw + gap) for k in range(3)]
+    d = Drawing(top + 4 * step)
+    # Letter spacing widens the capitals by about a quarter, so headings wrap to a narrower column.
+    d.block(lx, 30, lw - 40, t["g4_runner"], size=16, fill=MUTED, weight=600, spacing=1.2)
+    for k, key in enumerate(("g4_decline", "g4_block", "g4_failure")):
+        d.block(cols[k] + cw / 2, 30, cw - 70, t[key], size=16, fill=MUTED, weight=600,
+                anchor="middle", spacing=1.2)  # fmt: skip
+    for i, (prog, name, surface) in enumerate(programs):
+        y = top + i * step
+        rows = audit[prog]
+        dec = [r for r in rows if r["label"] == "decline"]
+        pos = [r for r in rows if r["kind"] == "positive_control"]
+        title = d.block(lx, y + 48, lw - 6, name, size=20, weight=600)
+        d.text(lx, title + 6, surface, size=17, fill=MUTED, mono=True)
+        silent = sum(not r["signal"] for r in dec)
+        d.rect(cols[0], y, cw, rh, fill=ORANGE_TINT, stroke=ORANGE)
+        d.text(cols[0] + cw / 2, y + 54, decline_value[prog], size=17, anchor="middle", mono=True)
+        d.text(cols[0] + cw / 2, y + 92, t["g4_silent"].format(k=silent, n=len(dec)), size=19,
+               anchor="middle", weight=600, fill=ORANGE)  # fmt: skip
+        value, note = middle[prog]
+        d.rect(cols[1], y, cw, rh, stroke=BLUE, dash=True)
+        first = y + (34 if len(value) > 1 else 46)  # two-line values start higher so the cell stays centred
+        after = d.text(cols[1] + cw / 2, first, value, size=16, anchor="middle", mono=True, leading=1.25)
+        d.block(cols[1] + cw / 2, after + 8, cw - 20, note, size=16, anchor="middle", fill=MUTED,
+                leading=1.2)  # fmt: skip
+        shown = sum(r["signal"] for r in pos)
+        d.rect(cols[2], y, cw, rh, fill=BLUE_TINT, stroke=BLUE)
+        d.text(cols[2] + cw / 2, y + 54, failure_value[prog], size=17, anchor="middle", mono=True)
+        d.text(cols[2] + cw / 2, y + 92, t["g4_shown"].format(k=shown, n=len(pos)), size=19,
+               anchor="middle", weight=600, fill=BLUE)  # fmt: skip
+    return d
+
+
 def contract(t: dict) -> Drawing:
     """Draw the exit-0 contract of today beside the typed termination contract proposed (graceful-refusals, Figure 4).
 
@@ -1095,6 +1184,7 @@ DIAGRAMS = {
     "g1_refusal_path": refusal_path,  # Figures 1, 3 and 4 of paper/graceful-refusals.md
     "g2_outcome_channel": outcome_channel,
     "g3_contract": contract,
+    "g4_runner_grid": runner_grid,  # Figure 5 of paper/graceful-refusals.md (December 2026 audit)
 }
 
 

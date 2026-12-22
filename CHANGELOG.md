@@ -8,6 +8,14 @@ Versioning follows [Semantic Versioning 2.0.0](https://semver.org/).
 ## [Unreleased]
 
 ### Changed (papers)
+- **Technical note, version 2.5**, a new version of the record
+  [10.5281/zenodo.24065934](https://doi.org/10.5281/zenodo.24065934). A new Section 8 audits the status
+  channel of three agent runners (Claude Code 2.1.354, Codex CLI 0.179.0, Hermes Agent 1.0.8) under a
+  protocol timestamped before the first probe: in every runner, a decline the model wrote left every
+  status field in its success state, and every forced failure was signalled. The audit's public record,
+  with its seven dated amendments and their timestamps, is in `data/mechanism-audit-2026-12-21/`. The
+  third snapshot that version 2.4 announced was not run; Section 9 says why. Every July and May number is
+  unchanged.
 - **Experience report and technical note, version 2.4**, deposited on Zenodo as
   [10.5281/zenodo.24410420](https://doi.org/10.5281/zenodo.24410420) and
   [10.5281/zenodo.24410426](https://doi.org/10.5281/zenodo.24410426). Both gain a
@@ -92,8 +100,8 @@ Versioning follows [Semantic Versioning 2.0.0](https://semver.org/).
   icon, a README and the licence: no scripts, binaries or test prompts. The
   self-hosted marketplace points at the folder; `--plugin-dir` takes the folder.
 - **Portable runtime.** Phase 9 scratch files go to `${CLAUDE_PLUGIN_DATA}/runtime`
-  instead of `~/Developer/ASP/runtime`; lessons go where the project keeps them
-  instead of the author's own `~/.agent` tools; `date -Iseconds` became portable.
+  instead of a fixed folder in the author's home; lessons go where the project keeps them
+  instead of the author's personal tools; `date -Iseconds` became portable.
 - **The spawn of `claude -p` is announced first**: the skill tells the user the
   child runs under their permissions and usage, states budget and turn cap, and
   waits for their OK. Plain-language description in `plugin.json`, listing links
@@ -449,9 +457,8 @@ repo: every file must justify its presence as a **product**, not as a
 
 **Removed** (recoverable from git history, never lost):
 
-- `social/` directory (8 files) — Marketing/launch artefacts; now lives
-  in `~/Developer/Publications/anticipating-shadow-points/v1.0.0-launch/`
-  outside the repo, operated by a separate agent. The repo is product,
+- `social/` directory (8 files) — Marketing/launch artefacts; now kept
+  outside the repo. The repo is product,
   Publications is operations.
 - `WORKS.md` — Sumário of journey/index of the work; no canonical
   justification in the repo (CITATION.cff covers citation; README +
@@ -476,7 +483,7 @@ repo: every file must justify its presence as a **product**, not as a
 
 The repo-vs-publications separation is now an enforced rule for any
 agent editing this repo: marketing/ops artefacts MUST NOT be added to
-the repo; they live in `~/Developer/Publications/<project>/<version>-launch/`.
+the repo; they are kept outside it.
 
 ### Changed — version bumps to 1.0.0
 
@@ -573,7 +580,7 @@ practitioner-audience output.
 - **`paper/README.md`**: "two-paper track" → "two-whitepaper track"
   throughout; document header now identifies the lab and author.
 - **`CITATION.cff`**: affiliation `Codex Hash Ltda` → `Codex Hash Research
-  Laboratory`; city `Itupeva` → `São Paulo`.
+  Laboratory`; city updated to `São Paulo`.
 - **`AUTHORS`**: same affiliation/city updates; removed the prior
   "Co-author (research synthesis + writing) — Claude (Anthropic) — Opus 4.7"
   section. The work is published under the human author's name alone;
@@ -921,7 +928,7 @@ The prior `index.md` and `README.md` were documentation-heavy: cold visitors got
 - Plugin namespace: invocation is `/anticipating-shadow-points:asp` when installed via plugin manager; bare `/asp` remains via `install.sh` standalone path.
 
 ### Empirical validation
-- `claude --plugin-dir ~/Developer/ASP` smoke test confirms all four invocation aliases register in session `slash_commands` and `skills` lists.
+- `claude --plugin-dir <repository folder>` smoke test confirms all four invocation aliases register in session `slash_commands` and `skills` lists.
 - `claude plugin marketplace add` + `claude plugin install` validated end-to-end.
 
 ## [0.1.1] — 2026-05-17
