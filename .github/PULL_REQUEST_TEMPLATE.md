@@ -42,6 +42,7 @@
 - [ ] No new `claude -p` invocation OR new invocation uses `--output-format json|stream-json` and parses JSON (Iron Laws 11, 12).
 - [ ] If touching execution kernel: evaluator dispatch preserved at checkpoints (Iron Law 8).
 - [ ] If touching reentrancy: `ASP_IN_GOAL` env-var guard intact (Iron Law 9).
+- [ ] New functionality has a test in `tests/` or `benchmark/tests/`, added in this PR
 - [ ] Acceptance evidence captured for non-trivial changes (Iron Law 4): output, screenshot, or test result attached below.
 
 ## Verification
