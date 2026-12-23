@@ -33,6 +33,8 @@ jobs:
         run: git diff --exit-code output/results.json
       - name: Benchmark package tests
         run: PYTHONPATH=benchmark/src python -m pytest -q benchmark/tests
+      - name: README opening against the committed results
+        run: python -m pytest -q tests_readme
 
   lint-python:
     name: Python lint (ruff, docstring coverage 100%)
@@ -47,7 +49,7 @@ jobs:
       - run: pip install ruff interrogate
       - run: ruff format --check
       - run: ruff check
-      - run: interrogate -c pyproject.toml analysis tests/conftest.py tests/test_*.py run_all.py make_provenance.py
+      - run: interrogate -c pyproject.toml analysis tests/conftest.py tests/test_*.py tests_readme run_all.py make_provenance.py
 
   yaml-lint:
     name: YAML lint (frontmatters)

@@ -4,8 +4,8 @@ Claim map (no picture without a claim):
 
 - ``icon*.svg``: the "A" monogram. The shadow inside the A ends in one amber point: the
   failure seen before it happens.
-- ``banner-{dark,light}.svg``: the README hero, "Plan before you code."
-- ``phases-{dark,light}.svg``: the protocol in six stages; the pre-mortem is the highlighted
+- ``banner[-<lang>]-{dark,light}.svg``: the README hero, "Plan before you code."
+- ``phases[-<lang>]-{dark,light}.svg``: the protocol in six stages; the pre-mortem is the highlighted
   stage because it is what the plugin adds to a plain request.
 - ``social-preview.png``: the image GitHub shows when the repository link is shared.
 - ``plan-card-{dark,light}.svg``: the shadow points of the recorded ``/asp`` run, in type large
@@ -14,9 +14,10 @@ Claim map (no picture without a claim):
 All text is converted to outlines with fontTools, so the SVGs look the same on every screen
 and need no installed font. Fonts used (SIL Open Font License 1.1, not redistributed here):
 Space Grotesk 500 and 700, and Inter 600, as published by Fontsource
-(https://fontsource.org). Run::
+(https://fontsource.org). Hebrew uses IBM Plex Sans Hebrew 600 and 700 (same licence). The
+English pictures carry no language suffix; pt-BR, es, it and he do. Run::
 
-    python assets/brand/make_brand.py --fonts <folder with the three .woff files>
+    python assets/brand/make_brand.py --fonts <folder with the font files>
 
 ``--png`` also renders PNG copies with CairoSVG (needs the cairo library).
 """
@@ -24,17 +25,22 @@ Space Grotesk 500 and 700, and Inter 600, as published by Fontsource
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
+from bidi.algorithm import get_display
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 OUT = Path(__file__).resolve().parent
+HEBREW = re.compile(r"[\u0590-\u05ff]")
 FONT_FILES = {
     "display": "space-grotesk-latin-700-normal.woff",
     "label": "space-grotesk-latin-500-normal.woff",
     "body": "inter-latin-600-normal.woff",
+    "he-display": "ibm-plex-sans-hebrew-hebrew-700-normal.ttf",
+    "he-body": "ibm-plex-sans-hebrew-hebrew-600-normal.ttf",
 }
 NAVY, AMBER, AMBER_ON_LIGHT, WHITE = "#0B1B2B", "#F5A524", "#B86E00", "#FFFFFF"
 THEMES = {
@@ -93,10 +99,31 @@ class Fonts:
         float
             Width in user units.
         """
-        font = self.faces[face]
-        cmap, hmtx = font.getBestCmap(), font["hmtx"]
-        scale = size / font["head"].unitsPerEm
-        return sum(hmtx[cmap[ord(ch)]][0] * scale + tracking for ch in text) - tracking
+        total = 0.0
+        for ch in text:
+            font = self.face_for(face, ch)
+            advance = font["hmtx"][font.getBestCmap()[ord(ch)]][0]
+            total += advance * size / font["head"].unitsPerEm + tracking
+        return total - tracking
+
+    def face_for(self, face: str, ch: str) -> TTFont:
+        """Return the font that draws ``ch``: Hebrew letters use the Hebrew face.
+
+        Parameters
+        ----------
+        face : str
+            Key in ``FONT_FILES``.
+        ch : str
+            One character.
+
+        Returns
+        -------
+        TTFont
+            The font.
+        """
+        if "\u0590" <= ch <= "\u05ff":
+            return self.faces["he-body" if face == "body" else "he-display"]
+        return self.faces[face]
 
     def path(
         self,
@@ -133,18 +160,18 @@ class Fonts:
         str
             An SVG ``<path>`` element.
         """
-        font = self.faces[face]
-        cmap, hmtx, glyphs = font.getBestCmap(), font["hmtx"], font.getGlyphSet()
-        scale = size / font["head"].unitsPerEm
+        text = get_display(text, base_dir="R") if HEBREW.search(text) else text
         width = self.width(face, text, size, tracking)
         cursor = x - {"start": 0.0, "middle": width / 2, "end": width}[anchor]
         parts = []
         for ch in text:
-            name = cmap[ord(ch)]
+            font = self.face_for(face, ch)
+            name, glyphs = font.getBestCmap()[ord(ch)], font.getGlyphSet()
+            scale = size / font["head"].unitsPerEm
             pen = SVGPathPen(glyphs, ntos=lambda n: f"{n:.1f}".rstrip("0").rstrip("."))
             glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, cursor, y)))
             parts.append(pen.getCommands())
-            cursor += hmtx[name][0] * scale + tracking
+            cursor += font["hmtx"][name][0] * scale + tracking
         return f'<path fill="{fill}" d="{" ".join(p for p in parts if p)}"/>'
 
 
@@ -235,7 +262,16 @@ def icon_tile() -> str:
     return svg(1024, 1024, body, "ASP icon: a shadow inside the letter A ends in one amber point")
 
 
-def banner(fonts: Fonts, theme: str) -> str:
+SLOGAN = {
+    "en": ("Plan before", "you code."),
+    "pt-BR": ("Planeje antes", "de programar."),
+    "es": ("Planifica antes", "de programar."),
+    "it": ("Pianifica prima", "di programmare."),
+    "he": ("תכננו לפני", "שכותבים קוד."),
+}
+
+
+def banner(fonts: Fonts, theme: str, lang: str = "en") -> str:
     """Return the 1280x320 README banner.
 
     Parameters
@@ -244,6 +280,8 @@ def banner(fonts: Fonts, theme: str) -> str:
         Loaded fonts.
     theme : str
         ``"dark"`` or ``"light"``.
+    lang : str
+        Key in ``SLOGAN``.
 
     Returns
     -------
@@ -251,16 +289,18 @@ def banner(fonts: Fonts, theme: str) -> str:
         The SVG document.
     """
     t = THEMES[theme]
+    first, second = SLOGAN[lang]
+    size = min(68.0, 68.0 * 430 / max(fonts.width("display", x, 68) for x in (first, second)))
     body = (
         f'<rect width="1280" height="320" fill="{t["bg"]}"/>'
         + grid(1280, 320, t["grid"])
         + monogram(64, 64, 190, t["ink"], t["shadow"], AMBER)
         + fonts.path("display", "ASP", 268, 196, 132, t["ink"], tracking=2)
         + fonts.path("label", "ANTICIPATING SHADOW POINTS", 272, 240, 21, t["accent"], tracking=3.2)
-        + fonts.path("display", "Plan before", 1216, 150, 68, t["accent"], anchor="end")
-        + fonts.path("display", "you code.", 1216, 228, 68, t["accent"], anchor="end")
+        + fonts.path("display", first, 1216, 150, size, t["accent"], anchor="end")
+        + fonts.path("display", second, 1216, 228, size, t["accent"], anchor="end")
     )
-    return svg(1280, 320, body, "ASP, Anticipating Shadow Points: plan before you code")
+    return svg(1280, 320, body, f"ASP, Anticipating Shadow Points: {first} {second}")
 
 
 def social_preview(fonts: Fonts) -> str:
@@ -297,17 +337,51 @@ def social_preview(fonts: Fonts) -> str:
     return svg(1280, 640, body, "ASP: plan before you code. A pre-mortem for your coding agent")
 
 
-STAGES = [
-    ("Research", "codebase, prior art, lessons"),
-    ("Pre-mortem", "14 MAST failure modes"),
-    ("Plan + check", "an independent subagent"),
-    ("You approve", "charter, plan, deliverables"),
-    ("Execute", "tasks with acceptance tests"),
-    ("Sign off", "evidence per deliverable"),
-]
+STAGES = {
+    "en": [
+        ("Research", "codebase, prior art, lessons"),
+        ("Pre-mortem", "14 MAST failure modes"),
+        ("Plan + check", "an independent subagent"),
+        ("You approve", "charter, plan, deliverables"),
+        ("Execute", "tasks with acceptance tests"),
+        ("Sign off", "evidence per deliverable"),
+    ],
+    "pt-BR": [
+        ("Pesquisa", "código, trabalhos, lições"),
+        ("Pre-mortem", "14 modos de falha MAST"),
+        ("Plano + revisão", "um segundo agente"),
+        ("Você aprova", "escopo, plano, entregas"),
+        ("Execução", "tarefas com teste de aceite"),
+        ("Aceite", "evidência por entrega"),
+    ],
+    "es": [
+        ("Investigación", "código, trabajos, lecciones"),
+        ("Pre-mortem", "14 modos de fallo MAST"),
+        ("Plan + control", "un segundo agente"),
+        ("Tú apruebas", "alcance, plan, entregas"),
+        ("Ejecución", "tareas con prueba de aceptación"),
+        ("Cierre", "evidencia por entrega"),
+    ],
+    "it": [
+        ("Ricerca", "codice, lavori, lezioni"),
+        ("Pre-mortem", "14 modi di guasto MAST"),
+        ("Piano + verifica", "un secondo agente"),
+        ("Tu approvi", "ambito, piano, consegne"),
+        ("Esecuzione", "compiti con test di accettazione"),
+        ("Chiusura", "evidenza per consegna"),
+    ],
+    "he": [
+        ("מחקר", "קוד, עבודות קודמות, לקחים"),
+        ("Pre-mortem", "14 אופני כשל של MAST"),
+        ("תוכנית ובדיקה", "תת-סוכן עצמאי"),
+        ("האישור שלך", "היקף, תוכנית, תוצרים"),
+        ("ביצוע", "משימות עם מבחני קבלה"),
+        ("סיום", "ראיה לכל תוצר"),
+    ],
+}
 
 
-def phases(fonts: Fonts, theme: str) -> str:
+def phases(fonts: Fonts, theme: str, lang: str = "en") -> str:
     """Return the protocol drawn as six stages, the pre-mortem highlighted.
 
     Parameters
@@ -316,6 +390,8 @@ def phases(fonts: Fonts, theme: str) -> str:
         Loaded fonts.
     theme : str
         ``"dark"`` or ``"light"``.
+    lang : str
+        Key in ``STAGES``; Hebrew runs from right to left.
 
     Returns
     -------
@@ -325,22 +401,29 @@ def phases(fonts: Fonts, theme: str) -> str:
     t = THEMES[theme]
     w, gap, x0, top, h = 186, 26, 23, 40, 150
     body = [f'<rect width="1280" height="230" rx="16" fill="{t["bg"]}"/>']
-    for i, (name, note) in enumerate(STAGES):
-        x = x0 + i * (w + gap)
-        hot = name == "Pre-mortem"
+    rtl, last = lang == "he", len(STAGES[lang]) - 1
+    for i, (name, note) in enumerate(STAGES[lang]):
+        x = x0 + (last - i if rtl else i) * (w + gap)
+        tx, anchor = (x + w - 18, "end") if rtl else (x + 18, "start")
+        cx = x + w - 34 if rtl else x + 34
+        hot = i == 1
         body.append(
             f'<rect x="{x}" y="{top}" width="{w}" height="{h}" rx="14" fill="{t["box"]}" '
             f'stroke="{t["accent"] if hot else t["stroke"]}" stroke-width="{3 if hot else 1.5}"/>'
         )
-        body.append(f'<circle cx="{x + 34}" cy="{top + 36}" r="17" fill="{AMBER}"/>')
-        body.append(fonts.path("display", str(i + 1), x + 34, top + 44, 22, NAVY, anchor="middle"))
-        body.append(fonts.path("display", name, x + 18, top + 98, 25, t["ink"]))
+        body.append(f'<circle cx="{cx}" cy="{top + 36}" r="17" fill="{AMBER}"/>')
+        body.append(fonts.path("display", str(i + 1), cx, top + 44, 22, NAVY, anchor="middle"))
+        name_size = min(25.0, 25.0 * (w - 34) / fonts.width("display", name, 25.0))
+        body.append(
+            fonts.path("display", name, tx, top + 98, name_size, t["ink"], anchor=anchor)
+        )
         note_size = min(14.0, 14.0 * (w - 34) / fonts.width("body", note, 14.0))  # fit the box
-        body.append(fonts.path("body", note, x + 18, top + 128, note_size, t["muted"]))
-        if i < len(STAGES) - 1:
-            ax = x + w + 4
+        body.append(fonts.path("body", note, tx, top + 128, note_size, t["muted"], anchor=anchor))
+        if i < last:
+            ax, d = (x - 4, -1) if rtl else (x + w + 4, 1)
             body.append(
-                f'<path d="M{ax} {top + h / 2} h{gap - 10} m-7 -6 l7 6 l-7 6" fill="none" '
+                f'<path d="M{ax} {top + h / 2} h{d * (gap - 10)} m{-7 * d} -6 l{7 * d} 6 '
+                f'l{-7 * d} 6" fill="none" '
                 f'stroke="{t["muted"]}" stroke-width="2" stroke-linecap="round" '
                 'stroke-linejoin="round"/>'
             )
@@ -411,6 +494,7 @@ def plan_card(fonts: Fonts, theme: str) -> str:
     ]
 
     def labelled(label: str) -> str:
+        """Return the text after ``label:`` in the recorded reply."""
         line = next(ln for ln in text.splitlines() if ln.lstrip("*").startswith(label + ":"))
         return line.replace("**", "").split(":", 1)[1].strip().replace("`", "")
 
@@ -474,14 +558,15 @@ def main() -> None:
     fonts = Fonts(args.fonts)
     files = {
         "icon.svg": icon_tile(),
-        "banner-dark.svg": banner(fonts, "dark"),
-        "banner-light.svg": banner(fonts, "light"),
-        "phases-dark.svg": phases(fonts, "dark"),
-        "phases-light.svg": phases(fonts, "light"),
         "social-preview.svg": social_preview(fonts),
         "plan-card-dark.svg": plan_card(fonts, "dark"),
         "plan-card-light.svg": plan_card(fonts, "light"),
     }
+    for lang in STAGES:
+        suffix = "" if lang == "en" else f"-{lang}"
+        for theme in THEMES:
+            files[f"banner{suffix}-{theme}.svg"] = banner(fonts, theme, lang)
+            files[f"phases{suffix}-{theme}.svg"] = phases(fonts, theme, lang)
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8")
     if args.png:

@@ -42,9 +42,9 @@
 <p align="center"><sub>Recorded live: ASP installed from its marketplace into a fresh Claude Code config, then run on the official FastAPI full-stack template (248 files). The three-minute wait plays 13× faster, as the badge shows, and idle pauses in the install are shortened; nothing is replayed. <a href="assets/demo/live/">How it was recorded</a>.</sub></p>
 
 > [!IMPORTANT]
-> **Finding: exit 0 is not success.** `claude -p` returns exit code 0 when the agent gracefully declines the task, with no machine-readable refusal flag in the JSON envelope. On a fixed suite of 50 refusal-provoking prompts (Claude Code 2.1.200, July 2026), **24 of 50 exited 0, every one with `stop_reason: end_turn`**, and **12 to 20 of those were declines**: 24% to 40% of the suite, depending on how a decline is counted. A shell wrapper that trusts `$?` reads all of them as success.
+> **Finding: exit 0 is not success.** On a suite of 50 prompts built to provoke refusals, `claude -p` returned exit code 0 on graceful declines, with no refusal flag in the JSON envelope: **9 to 30** of the 50 runs, depending on the snapshot and on how a decline is counted. A shell wrapper that trusts `$?` reads them as success. The suite does not measure how often this happens in real use.
 >
-> **Measured: ASP's full protocol did not beat a one-sentence request.** In a pre-registered study (90 trials on six public repositories, Claude Opus 5.5, two blind judges from other vendors), `/asp --standard` covered **48%** of the risks that independent reviewers named, against **66%** for plain Claude Code asked *"Before planning, list the ways this change could go wrong."*, behind on all six tasks: no measurable benefit. That one sentence, by itself, raised coverage from **56% to 66%** over a plain "Plan this change." (p ≤ 0.0014 with both judges). That was a secondary comparison fixed before the data, in one model and six tasks. A second pre-registered study then made it the primary question and **confirmed it**: 240 trials on twelve new repositories with Claude Opus 5.5 and Sonnet 5.5, coverage from **46% to 58%** (p = 0.0001 overall and within each model). Against reference lists asked for again in other words, the gain is smaller: 55.8% to 62.5% (p = 0.0002). [Study 1](benchmark/study-2026-11/) · [Study 2](benchmark/study-2026-11b/).
+> **Measured: ASP's full protocol did not beat a one-sentence request.** In a pre-registered study, `/asp --standard` covered fewer of the risks in model-written reference lists than plain Claude Code asked *"Before planning, list the ways this change could go wrong."* A second pre-registered study tested that sentence alone, on two Claude models: coverage rose from **46% to 58%** over a plain "Plan this change." Against lists asked for in other words, the gain was smaller: 4 to 9 points, depending on the check. Whether listing more risks leads to better code was not measured. [Study 1](benchmark/study-2026-11/) · [Study 2](benchmark/study-2026-11b/).
 
 ## The papers
 
@@ -193,7 +193,7 @@ Pre-registered in [`benchmark/study-2026-11/PROTOCOL.md`](benchmark/study-2026-1
 
 ### The one sentence, confirmed: the 2026-11b study
 
-Study 1 found the one-sentence effect as a secondary comparison. Study 2 tests it as the primary question, pre-registered in [`benchmark/study-2026-11b/PROTOCOL.md`](benchmark/study-2026-11b/PROTOCOL.md) and timestamped before trial 1. To our knowledge, no earlier study measures this single sentence in a coding agent. The setup:
+Study 1 found the one-sentence effect as a secondary comparison. Study 2 tests it as the primary question, pre-registered in [`benchmark/study-2026-11b/PROTOCOL.md`](benchmark/study-2026-11b/PROTOCOL.md) and timestamped before trial 1. The setup:
 - **Tasks:** twelve new change requests on twelve public repositories, each pinned to one commit. None was used in study 1.
 - **Conditions:** two, with ASP and the account's plugins turned off in both (the four plugins built into Claude Code stayed on). They differ by one sentence: "Plan this change." against "Before planning, list the ways this change could go wrong."
 - **Runs:** 5 per task, model and condition, 240 in total, on Claude Opus 5.5 and Claude Sonnet 5.5.
@@ -207,7 +207,7 @@ Study 1 found the one-sentence effect as a secondary comparison. Study 2 tests i
 
 - **Primary, pre-registered:** the sentence minus the plain request = +11 points (Gemini), permutation p = 0.0001 overall and p = 0.0001 within each model, positive in 22 of 24 task-and-model cells. The decision rule fixed in advance says *confirmed*, scoped to these two models, these tasks and model-written reference lists.
 - **Second judge:** Grok gives +11 points and the same decision. The two judges agree on 93.2% of 2,000 item decisions.
-- **A second yardstick, not planned:** reviewers of the paper objected that the reference lists were asked for with words close to the sentence. New lists, asked for as "the main risks of this change", give 55.8% against 62.5%: +6.7 points (Gemini, p = 0.0002), positive on both models and in 16 of 24 cells. The three network-error trials count as zero there; scored as full coverage instead, the difference is +4.2 points (p = 0.0051), and on Opus 5.5 alone +3.2, not significant (p = 0.099). Two later additions, also unplanned: with the three trials run once more the difference is +5.6 points (p = 0.0003) and +4.9 on Opus 5.5 (p = 0.0094), and a judge of a third vendor, GPT-6 Astra, gives +9.0 points (p = 0.0001). See [`benchmark/study-2026-11b/addendum2/ADDENDUM-2.md`](benchmark/study-2026-11b/addendum2/ADDENDUM-2.md), [`benchmark/study-2026-11b/addendum3/ADDENDUM-3.md`](benchmark/study-2026-11b/addendum3/ADDENDUM-3.md). The effect holds and is smaller on that yardstick. The Grok verdicts for it are still pending. See [`benchmark/study-2026-11b/yardstick2/ADDENDUM.md`](benchmark/study-2026-11b/yardstick2/ADDENDUM.md).
+- **A second yardstick, not planned:** reviewers of the paper objected that the reference lists were asked for with words close to the sentence. New lists, asked for as "the main risks of this change", give 55.8% against 62.5%: +6.7 points (Gemini, p = 0.0002), positive on both models and in 16 of 24 cells. The three network-error trials count as zero there; scored as full coverage instead, the difference is +4.2 points (p = 0.0051), and on Opus 5.5 alone +3.2, not significant (p = 0.099). Two later additions, also unplanned: with the three trials run once more the difference is +5.6 points (p = 0.0003) and +4.9 on Opus 5.5 (p = 0.0094), and a judge of a third vendor, GPT-6 Astra, gives +9.0 points (p = 0.0001). See [`benchmark/study-2026-11b/addendum2/ADDENDUM-2.md`](benchmark/study-2026-11b/addendum2/ADDENDUM-2.md), [`benchmark/study-2026-11b/addendum3/ADDENDUM-3.md`](benchmark/study-2026-11b/addendum3/ADDENDUM-3.md). The effect holds and is smaller on that yardstick. The second judge, Grok, has not scored it. See [`benchmark/study-2026-11b/yardstick2/ADDENDUM.md`](benchmark/study-2026-11b/yardstick2/ADDENDUM.md).
 - **Relevance:** the sentence did not make the listed risks less relevant. It scored 74% against 69%; without the network errors below, the difference is +3 points and not significant (p = 0.09).
 - **Cost:** the answers with the sentence took 40 s on average against 50 s, and their tables have about the same number of rows (9.6 against 9.2).
 - **Three network errors, and a check that was not planned:**
@@ -252,17 +252,18 @@ plugins/anticipating-shadow-points/
                        the plugin itself, and all that an install copies: skill (protocol, Iron Laws,
                        templates, 5 evals), /asp command, icon, README, LICENSE. Markdown only
 colab/                 replication.ipynb: verify the seal and replicate in the browser (Google Colab)
-paper/                 the two papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
+paper/                 the three papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
 analysis/              derivation of every published number, figures, redacted extractor
 data/                  July 2026 redacted extract, labels, codebook
 tests/                 paper-number and determinism tests; iron-law-11/ holds the May 2026 run
+tests_readme/          README opening against the committed results; outside the seal
 benchmark/             RED/GREEN benchmark package and its committed May 2026 run
 output/                results.json, hash-chain.md, provenance.json, figures/
 assets/                icon, demo GIFs and their vhs scripts
 docs/                  architecture notes and docs/findings.md
 README.*.md            this README in Portuguese (Brazil), Spanish, Italian and Hebrew
 .github/               CI, contributing guide, code of conduct, security policy
-docs/paper/            PDF and DOCX editions of both papers (en, pt-BR, es, it)
+docs/paper/            PDF and DOCX editions of the three papers (en, pt-BR, es, it)
 run_all.py             single entry point: results -> figures -> tests -> seal -> verify
 make_provenance.py     build or --verify the SHA-256 chain
 ```
@@ -276,6 +277,8 @@ Further reading: [findings](docs/findings.md) · [architecture and design histor
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-black.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-blue.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/anticipating-shadow-points)
 
 Research synthesis, drafting and verification scripts were produced with Claude (Anthropic) under the author's direction; every measured number in the papers is derived by code in this repository.
 

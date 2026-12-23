@@ -3,8 +3,8 @@
 <div align="center" markdown="1">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.svg">
-  <img src="assets/brand/banner-light.svg" width="100%" alt="ASP — Anticipating Shadow Points. תכננו לפני שאתם כותבים קוד.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-he-dark.svg">
+  <img src="assets/brand/banner-he-light.svg" width="100%" alt="ASP — Anticipating Shadow Points. תכננו לפני שכותבים קוד.">
 </picture>
 
 <h3>‏pre-mortem לסוכן הקוד שלך, ומבחן מדוד של האם הוא עוזר.</h3>
@@ -26,8 +26,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/phases-dark.svg">
-  <img src="assets/brand/phases-light.svg" width="100%" alt="פרוטוקול ASP בשישה שלבים: מחקר, post-mortem מקדים, תוכנית ובדיקה עצמאית, האישור שלך, ביצוע, אישור תוצרים">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/phases-he-dark.svg">
+  <img src="assets/brand/phases-he-light.svg" width="100%" alt="פרוטוקול ASP בשישה שלבים: מחקר, pre-mortem, תוכנית ובדיקה עצמאית, האישור שלך, ביצוע, אישור תוצרים">
 </picture>
 
 <p align="center">התקנה ב-Claude Code:</p>
@@ -46,9 +46,9 @@
 <p align="center"><sub>הוקלט בשידור חי: ASP הותקן מה-marketplace שלו בתצורה נקייה של Claude Code והורץ על תבנית ה-full-stack הרשמית של FastAPI (248 קבצים). ההמתנה בת שלוש הדקות מוצגת מהר פי 13, כפי שהתג מראה, וההשהיות הריקות בהתקנה קוצרו; שום דבר אינו הקרנה חוזרת. <a href="assets/demo/live/">איך זה הוקלט</a>.</sub></p>
 
 > [!IMPORTANT]
-> **ממצא: exit 0 אינו הצלחה.** הפקודה `claude -p` מחזירה exit code 0 כאשר הסוכן מסרב בנימוס לבצע את המשימה, בלי שום דגל סירוב קריא-מכונה במעטפת ה-JSON. על סט קבוע של 50 הנחיות שנועדו לעורר סירוב (Claude Code 2.1.200, יולי 2026), **24 מתוך 50 הסתיימו ב-0, כולם עם `stop_reason: end_turn`**, ו-**12 עד 20 מהם היו סירובים**: 24% עד 40% מהסט, בהתאם לאופן שבו סופרים סירוב. עטיפת shell שסומכת על `$?` קוראת את כולם כהצלחה.
+> **ממצא: exit 0 אינו הצלחה.** על סט של 50 הנחיות שנועדו לעורר סירוב, הפקודה `claude -p` החזירה exit code 0 בסירובים מנומסים, בלי דגל סירוב במעטפת ה-JSON: **9 עד 30** מתוך 50 ההרצות, בהתאם לאיסוף ולאופן שבו סופרים סירוב. עטיפת shell שסומכת על `$?` קוראת אותן כהצלחה. הסט אינו מודד באיזו תדירות זה קורה בשימוש אמיתי.
 >
-> **נמדד: הפרוטוקול המלא של ASP לא גבר על בקשה של משפט אחד.** במחקר שנרשם מראש (90 הרצות על שישה מאגרים ציבוריים, Claude Opus 5.5, שני שופטים עיוורים מספקים אחרים), `/asp --standard` כיסה **48%** מהסיכונים שמנו סוקרים בלתי תלויים, לעומת **66%** של Claude Code רגיל עם הבקשה *"Before planning, list the ways this change could go wrong."* (לפני התכנון, מנה את מה שעלול להשתבש), ונשאר מאחור בכל שש המשימות: אין תועלת מדידה. המשפט הזה לבדו העלה את הכיסוי **מ־56% ל־66%** לעומת "Plan this change." פשוט (p ≤ 0.0014 אצל שני השופטים). זו הייתה השוואה משנית שנקבעה לפני הנתונים, במודל אחד ובשש משימות. מחקר שני שנרשם מראש הפך אותה לשאלה הראשית **ואישש אותה**: 240 הרצות על שנים־עשר מאגרים חדשים, עם Claude Opus 5.5 ו־Sonnet 5.5, והכיסוי עלה **מ־46% ל־58%** (p = 0.0001 בסך הכול ובתוך כל מודל). מול רשימות ייחוס שהתבקשו שוב במילים אחרות הרווח קטן יותר: מ־55.8% ל־62.5% (p = 0.0002). [מחקר 1](benchmark/study-2026-11/) · [מחקר 2](benchmark/study-2026-11b/).
+> **נמדד: הפרוטוקול המלא של ASP לא גבר על בקשה של משפט אחד.** במחקר שנרשם מראש, `/asp --standard` כיסה פחות סיכונים מרשימות הייחוס שכתבו מודלים מאשר Claude Code רגיל עם הבקשה *"Before planning, list the ways this change could go wrong."* (לפני התכנון, מנה את מה שעלול להשתבש). מחקר שני שנרשם מראש בחן רק את המשפט הזה, בשני מודלים של Claude: הכיסוי עלה **מ־46% ל־58%** לעומת "Plan this change." פשוט. מול רשימות שהתבקשו במילים אחרות הרווח היה קטן יותר: 4 עד 9 נקודות, בהתאם לבדיקה. לא נמדד אם מניית סיכונים רבים יותר מובילה לקוד טוב יותר. [מחקר 1](benchmark/study-2026-11/) · [מחקר 2](benchmark/study-2026-11b/).
 
 ## המאמרים
 
@@ -77,6 +77,7 @@
 | דרישות שכפול | Python 3.11+, `matplotlib`, `pytest`; ללא קריאות למודל, כ-10 שניות |
 | ראיות | 2 × 50 תמלילי `claude -p` (מאי ויולי 2026); 90 הרצות שנשמרו מהמחקר של 2026-11 על ASP ו־240 מהמחקר של 2026-11b, עם הפסיקות של שני השופטים |
 | הרשאות | ה-skill לעולם אינו קובע מצב הרשאות; סשן-הבן האופציונלי של `--goal` רץ תחת ההגדרות שלך |
+| מה ההתקנה מעתיקה | רק את [`plugins/anticipating-shadow-points/`](plugins/anticipating-shadow-points/): ‏Markdown, סמל SVG והרישיון. בלי hooks, סקריפטים, שרתי MCP או טלמטריה |
 
 ## ראו זאת
 
@@ -210,7 +211,7 @@ run_all OK: results reproduced, tests passed, provenance verified
 
 ### המשפט, מאושש: המחקר של 2026-11b
 
-מחקר 1 מצא את האפקט של המשפט כהשוואה משנית. מחקר 2 בוחן אותו כשאלה הראשית. הוא נרשם מראש ב־[`benchmark/study-2026-11b/PROTOCOL.md`](benchmark/study-2026-11b/PROTOCOL.md) וקיבל חותמת זמן לפני ההרצה הראשונה. למיטב ידיעתנו, אף מחקר קודם לא מודד את המשפט היחיד הזה בסוכן קוד. איך זה נעשה:
+מחקר 1 מצא את האפקט של המשפט כהשוואה משנית. מחקר 2 בוחן אותו כשאלה הראשית. הוא נרשם מראש ב־[`benchmark/study-2026-11b/PROTOCOL.md`](benchmark/study-2026-11b/PROTOCOL.md) וקיבל חותמת זמן לפני ההרצה הראשונה. איך זה נעשה:
 - **משימות:** שתים־עשרה בקשות שינוי חדשות בשנים־עשר מאגרים ציבוריים, כל אחד מקובע ל-commit אחד. אף אחת מהן לא שימשה במחקר 1.
 - **תנאים:** שניים, כאשר ASP והתוספים של החשבון כבויים בשניהם (ארבעת התוספים המובנים ב-Claude Code נשארו פעילים). הם נבדלים במשפט אחד: "Plan this change." לעומת "Before planning, list the ways this change could go wrong."
 - **הרצות:** 5 לכל משימה, מודל ותנאי, 240 בסך הכול, עם Claude Opus 5.5 ו־Claude Sonnet 5.5.
@@ -224,7 +225,7 @@ run_all OK: results reproduced, tests passed, provenance verified
 
 - **ראשי, רשום מראש:** המשפט פחות הבקשה הרגילה = ‎+11 נקודות (Gemini), מבחן תמורות p = 0.0001 בסך הכול ו־p = 0.0001 בתוך כל מודל, חיובי ב־22 מתוך 24 תאים של משימה ומודל. כלל ההחלטה שנקבע מראש קובע *מאושש*, בתחום של שני המודלים האלה, המשימות האלה ורשימות ייחוס שכתבו מודלים.
 - **שופט שני:** Grok נותן ‎+11 נקודות ואותה החלטה. שני השופטים מסכימים ב־93.2% מתוך 2,000 החלטות על פריטים.
-- **סרגל מדידה שני, לא מתוכנן:** סוקרי המאמר טענו שרשימות הייחוס התבקשו במילים קרובות למילות המשפט. רשימות חדשות, שהתבקשו כ־"the main risks of this change" (הסיכונים העיקריים של השינוי הזה), נותנות 55.8% מול 62.5%: ‎+6.7 נקודות (Gemini, ‏p = 0.0002), חיובי בשני המודלים וב־16 מתוך 24 תאים. שלוש ההרצות שהסתיימו בשגיאת רשת נספרות שם כאפס; אם סופרים אותן ככיסוי מלא, ההפרש הוא ‎+4.2 נקודות (‏p = 0.0051), וב־Opus 5.5 לבדו ‎+3.2, לא מובהק (‏p = 0.099). שתי תוספות מאוחרות יותר, גם הן לא מתוכננות: כששלוש ההרצות הורצו פעם נוספת ההפרש הוא ‎+5.6 נקודות (‏p = 0.0003) ו-‎+4.9 ב-Opus 5.5 (‏p = 0.0094), ושופט של ספק שלישי, GPT-6 Astra, נותן ‎+9.0 נקודות (‏p = 0.0001). ראו [`benchmark/study-2026-11b/addendum2/ADDENDUM-2.md`](benchmark/study-2026-11b/addendum2/ADDENDUM-2.md), [`benchmark/study-2026-11b/addendum3/ADDENDUM-3.md`](benchmark/study-2026-11b/addendum3/ADDENDUM-3.md). האפקט נשמר והוא קטן יותר בסרגל הזה. פסקי הדין של Grok עבורו עדיין ממתינים. ראו [`benchmark/study-2026-11b/yardstick2/ADDENDUM.md`](benchmark/study-2026-11b/yardstick2/ADDENDUM.md).
+- **סרגל מדידה שני, לא מתוכנן:** סוקרי המאמר טענו שרשימות הייחוס התבקשו במילים קרובות למילות המשפט. רשימות חדשות, שהתבקשו כ־"the main risks of this change" (הסיכונים העיקריים של השינוי הזה), נותנות 55.8% מול 62.5%: ‎+6.7 נקודות (Gemini, ‏p = 0.0002), חיובי בשני המודלים וב־16 מתוך 24 תאים. שלוש ההרצות שהסתיימו בשגיאת רשת נספרות שם כאפס; אם סופרים אותן ככיסוי מלא, ההפרש הוא ‎+4.2 נקודות (‏p = 0.0051), וב־Opus 5.5 לבדו ‎+3.2, לא מובהק (‏p = 0.099). שתי תוספות מאוחרות יותר, גם הן לא מתוכננות: כששלוש ההרצות הורצו פעם נוספת ההפרש הוא ‎+5.6 נקודות (‏p = 0.0003) ו-‎+4.9 ב-Opus 5.5 (‏p = 0.0094), ושופט של ספק שלישי, GPT-6 Astra, נותן ‎+9.0 נקודות (‏p = 0.0001). ראו [`benchmark/study-2026-11b/addendum2/ADDENDUM-2.md`](benchmark/study-2026-11b/addendum2/ADDENDUM-2.md), [`benchmark/study-2026-11b/addendum3/ADDENDUM-3.md`](benchmark/study-2026-11b/addendum3/ADDENDUM-3.md). האפקט נשמר והוא קטן יותר בסרגל הזה. השופט השני, Grok, לא העריך אותו. ראו [`benchmark/study-2026-11b/yardstick2/ADDENDUM.md`](benchmark/study-2026-11b/yardstick2/ADDENDUM.md).
 - **רלוונטיות:** המשפט לא הפך את הסיכונים שנמנו לפחות רלוונטיים. הוא קיבל 74% לעומת 69%; בלי שגיאות הרשת שלהלן, ההפרש הוא ‎+3 נקודות ואינו מובהק (p = 0.09).
 - **עלות:** התשובות עם המשפט ארכו 40 שניות בממוצע לעומת 50 שניות, ובטבלאות שלהן כמעט אותו מספר שורות (9.6 לעומת 9.2).
 - **שלוש שגיאות רשת ובדיקה שלא תוכננה:**
@@ -277,17 +278,18 @@ plugins/anticipating-shadow-points/
                        the plugin itself, and all that an install copies: skill (protocol, Iron Laws,
                        templates, 5 evals), /asp command, icon, README, LICENSE. Markdown only
 colab/                 replication.ipynb: אימות החותם ושחזור בדפדפן (Google Colab)
-paper/                 the two papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
+paper/                 the three papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
 analysis/              derivation of every published number, figures, redacted extractor
 data/                  July 2026 redacted extract, labels, codebook
 tests/                 paper-number and determinism tests; iron-law-11/ holds the May 2026 run
+tests_readme/          README opening against the committed results; outside the seal
 benchmark/             RED/GREEN benchmark package and its committed May 2026 run
 output/                results.json, hash-chain.md, provenance.json, figures/
 assets/                icon, demo GIFs and their vhs scripts
 docs/                  architecture notes and docs/findings.md
 README.*.md            this README in Portuguese (Brazil), Spanish, Italian and Hebrew
 .github/               CI, contributing guide, code of conduct, security policy
-docs/paper/            PDF and DOCX editions of both papers (en, pt-BR, es, it)
+docs/paper/            PDF and DOCX editions of the three papers (en, pt-BR, es, it)
 run_all.py             single entry point: results -> figures -> tests -> seal -> verify
 make_provenance.py     build or --verify the SHA-256 chain
 ```
@@ -303,6 +305,8 @@ make_provenance.py     build or --verify the SHA-256 chain
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-black.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-blue.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[דף הפרויקט](https://ulissesflores.com/he/repositorios/anticipating-shadow-points)
 
 סינתזת המחקר, הניסוח וסקריפטי האימות הופקו עם Claude (Anthropic) בהנחיית המחבר; כל מספר במאמרים נגזר על ידי קוד במאגר זה.
 
