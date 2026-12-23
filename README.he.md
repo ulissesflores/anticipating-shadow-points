@@ -65,7 +65,7 @@
 1. **פרוטוקול תכנון שאפשר להתקין.** שלושה עשר שלבים: מחקר, pre-mortem של Klein שנאלץ לעבור דרך 14 מצבי הכשל של MAST למערכות מרובות סוכנים, תת-סוכן מאמת עצמאי, חוזה של משימות עם בדיקות קבלה, ואישור סופי של התוצרים. שנים עשר "Iron Laws" מונעים מהסוכן לדלג על שלבים.
 2. **כשל שנמדד בדפוס נפוץ של harness.** `claude -p` יוצא עם 0 בסירוב מנומס. המדידה, ארבע הקריאות שלה ומתכון לפענוח הגנתי נמצאים ב-[`paper/graceful-refusals.md`](paper/graceful-refusals.md); המתכון מובנה בשלב הביצוע של ה-skill.
 3. **מבחן רשום מראש של הפרוטוקול עצמו, מדווח כפי שיצא.** שלושה תנאים, שישה מאגרים מקובעים, רשימות ייחוס ושופטים עיוורים מספקים אחרים, וכל הרצה וכל פסיקה משורשרות ביומן גיבובים עם הוכחת OpenTimestamps. הפרוטוקול הפסיד לבקשה של משפט אחד; המשפט הוא הממצא, ומחקר שני שנרשם מראש אישש אותו בשני מודלים ובשנים־עשר מאגרים חדשים.
-4. **כל מספר מחושב כבדיקה.** `python run_all.py` גוזר מחדש את המספרים מנתונים שב-commit, מאמת (assert) כל אחד מהם, ואוטם קוד, בדיקות, נתונים ותוצאות תחת chain hash אחד של SHA-256.
+4. **כל מספר מחושב כבדיקה.** `python run_all.py` גוזר מחדש את המספרים מנתונים שב-commit, מאמת (assert) כל אחד מהם, ואוטם קוד, בדיקות, נתונים ותוצאות תחת chain hash אחד של SHA-256, ישירות או דרך יומן אטום.
 
 ## במבט מהיר
 
@@ -267,7 +267,7 @@ python3 benchmark/study-2026-11b/ledger.py verify
 
 </div>
 
-הוא דורש רק את הספרייה הסטנדרטית. ה-CI מריץ אותו לפני התקנת כל דבר, ואז מריץ את `run_all.py` על Python 3.11 ו-3.12.
+שניהם דורשים רק את הספרייה הסטנדרטית. ה-CI מריץ את הראשון לפני התקנת כל דבר, ואז מריץ את `run_all.py` על Python 3.11 ו-3.12.
 
 <a id="install"></a>
 
@@ -279,10 +279,10 @@ python3 benchmark/study-2026-11b/ledger.py verify
 .claude-plugin/        marketplace manifest (points at the plugin folder)
 plugins/anticipating-shadow-points/
                        the plugin itself, and all that an install copies: skill (protocol, Iron Laws,
-                       templates, 5 evals), /asp command, icon, README, LICENSE. No code
+                       templates, 5 evals), /asp command, icon, README, LICENSE. No executable files
 colab/                 replication.ipynb: אימות החותם ושחזור בדפדפן (Google Colab)
 paper/                 the three papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
-analysis/              derivation of every computed number, figures, redacted extractor
+analysis/              derivation of output/results.json, figures, redacted extractor
 data/                  July 2026 redacted extract, labels, codebook
 tests/                 paper-number and determinism tests; iron-law-11/ holds the May 2026 run
 tests_readme/          README opening against the committed results; outside the seal
@@ -377,6 +377,8 @@ make_provenance.py     build or --verify the SHA-256 chain
 - Cemri, M., et al. (2025). *Why do multi-agent LLM systems fail?* arXiv:2503.13657. https://arxiv.org/abs/2503.13657
 - Avizienis, A., Laprie, J.-C., Randell, B., & Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. *IEEE TDSC*, 1(1), 11–33. https://doi.org/10.1109/TDSC.2004.2
 - Huang, J., et al. (2024). Large language models cannot self-correct reasoning yet. *ICLR 2024*. https://arxiv.org/abs/2310.01798
+
+---
 
 גרסאות 1.0.0 עד 1.0.3 (מאי 2026) כללו טענות שגרסה 2.0.0 חוזרת בה מהן; כל אחת מהן מפורטת ב-[CHANGELOG](CHANGELOG.md).
 

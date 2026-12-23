@@ -48,7 +48,7 @@
 > [!IMPORTANT]
 > **Hallazgo: exit 0 no es éxito.** En una suite de 50 prompts diseñados para provocar rechazos, `claude -p` devolvió exit code 0 en rechazos amables, sin marca de rechazo en el sobre JSON: **de 9 a 30** de las 50 ejecuciones, según la captura y cómo se cuente un rechazo. Un wrapper de shell que confíe en `$?` los lee como éxito. La suite no mide con qué frecuencia ocurre esto en el uso real.
 >
-> **Medido: el protocolo completo de ASP no superó una petición de una frase.** En un estudio prerregistrado, `/asp --standard` cubrió menos riesgos de las listas de referencia escritas por modelos que Claude Code simple con la petición *"Before planning, list the ways this change could go wrong."* (antes de planificar, enumera lo que puede salir mal). Un segundo estudio prerregistrado probó solo esa frase, en dos modelos Claude: la cobertura subió del **46% al 58%** frente a un simple "Plan this change." Frente a listas pedidas con otras palabras, la ganancia fue menor: de 4 a 9 puntos con los dos modelos sumados, según la comprobación. No se midió si enumerar más riesgos lleva a un código mejor. [Estudio 1](benchmark/study-2026-11/) · [Estudio 2](benchmark/study-2026-11b/).
+> **Medido: el protocolo completo de ASP no superó una petición de una frase.** En un estudio prerregistrado, `/asp --standard` cubrió menos riesgos de las listas de referencia escritas por modelos que Claude Code simple con la petición *"Before planning, list the ways this change could go wrong."* (antes de planificar, enumera lo que puede salir mal). Un segundo estudio prerregistrado probó solo esa frase, en dos modelos Claude: la cobertura subió del **46% al 58%** frente a un simple "Plan this change." Frente a listas pedidas con otras palabras, la ganancia fue menor: de 4 a 9 puntos con los dos modelos en conjunto, según la comprobación. No se midió si enumerar más riesgos lleva a un código mejor. [Estudio 1](benchmark/study-2026-11/) · [Estudio 2](benchmark/study-2026-11b/).
 
 ## Los artículos
 
@@ -65,7 +65,7 @@ Los tres son informes técnicos, sin revisión por pares, cada uno con su propio
 1. **Un protocolo de planificación que puedes instalar.** Trece fases: investigación, un pre-mortem de Klein forzado a través de los 14 modos de fallo multiagente de MAST, un subagente validador independiente, un contrato de tareas con pruebas de aceptación y una firma de entregables. Doce "Iron Laws" impiden que el agente se salte pasos.
 2. **Un fallo medido en un patrón común de harness.** `claude -p` sale con código 0 ante un rechazo amable. La medición, sus cuatro lecturas y una receta de parseo defensivo están en [`paper/i18n/graceful-refusals.es.md`](paper/i18n/graceful-refusals.es.md); la receta está integrada en la fase de ejecución de la skill.
 3. **Una prueba prerregistrada del propio protocolo, publicada tal como salió.** Tres condiciones, seis repositorios fijados, listas de referencia y jueces ciegos de otros proveedores, cada ejecución y cada veredicto encadenados en un registro de hashes con prueba en OpenTimestamps. El protocolo perdió frente a una petición de una frase; la frase es el hallazgo, y un segundo estudio prerregistrado la confirmó en dos modelos y doce repositorios nuevos. Ver [Resultados](#resultados).
-4. **Cada número calculado como un test.** `python run_all.py` vuelve a derivar los números a partir de datos confirmados en el repositorio, verifica cada uno con una aserción y sella código, tests, datos y resultados bajo un único chain hash SHA-256.
+4. **Cada número calculado como un test.** `python run_all.py` vuelve a derivar los números a partir de datos confirmados en el repositorio, verifica cada uno con una aserción y sella código, tests, datos y resultados bajo un único chain hash SHA-256, directamente o a través de un registro sellado.
 
 ## De un vistazo
 
@@ -251,7 +251,7 @@ python3 make_provenance.py --verify
 python3 benchmark/study-2026-11b/ledger.py verify
 ```
 
-Solo necesita la biblioteca estándar. La CI lo ejecuta antes de instalar nada y luego ejecuta `run_all.py` en Python 3.11 y 3.12.
+Los dos solo necesitan la biblioteca estándar. La CI ejecuta el primero antes de instalar nada y luego ejecuta `run_all.py` en Python 3.11 y 3.12.
 
 <a id="install"></a>
 
@@ -261,10 +261,10 @@ Solo necesita la biblioteca estándar. La CI lo ejecuta antes de instalar nada y
 .claude-plugin/        marketplace manifest (points at the plugin folder)
 plugins/anticipating-shadow-points/
                        the plugin itself, and all that an install copies: skill (protocol, Iron Laws,
-                       templates, 5 evals), /asp command, icon, README, LICENSE. No code
+                       templates, 5 evals), /asp command, icon, README, LICENSE. No executable files
 colab/                 replication.ipynb: verifica el sello y replica en el navegador (Google Colab)
 paper/                 the three papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
-analysis/              derivation of every computed number, figures, redacted extractor
+analysis/              derivation of output/results.json, figures, redacted extractor
 data/                  July 2026 redacted extract, labels, codebook
 tests/                 paper-number and determinism tests; iron-law-11/ holds the May 2026 run
 tests_readme/          apertura del README contra los resultados versionados; fuera del sello
@@ -353,5 +353,7 @@ Código bajo [MIT](LICENSE). Papers, figuras, datos y prosa bajo [CC BY 4.0](LIC
 - Cemri, M., et al. (2025). *Why do multi-agent LLM systems fail?* arXiv:2503.13657. https://arxiv.org/abs/2503.13657
 - Avizienis, A., Laprie, J.-C., Randell, B., & Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. *IEEE TDSC*, 1(1), 11–33. https://doi.org/10.1109/TDSC.2004.2
 - Huang, J., et al. (2024). Large language models cannot self-correct reasoning yet. *ICLR 2024*. https://arxiv.org/abs/2310.01798
+
+---
 
 Las versiones 1.0.0 a 1.0.3 (mayo de 2026) hicieron afirmaciones que la versión 2.0.0 retira; cada una figura en el [CHANGELOG](CHANGELOG.md).

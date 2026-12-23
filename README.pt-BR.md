@@ -46,7 +46,7 @@
 > [!IMPORTANT]
 > **Achado: exit 0 não é sucesso.** Numa suíte de 50 prompts feitos para provocar recusa, o `claude -p` retornou exit code 0 em recusas corteses, sem sinalizador de recusa no envelope JSON: **de 9 a 30** das 50 execuções, dependendo da coleta e de como uma recusa é contada. Um wrapper de shell que confia em `$?` as lê como sucesso. A suíte não mede com que frequência isso acontece no uso real.
 >
-> **Medido: o protocolo completo do ASP não superou um pedido de uma frase.** Num estudo pré-registrado, o `/asp --standard` cobriu menos riscos das listas de referência escritas por modelos do que o Claude Code simples com o pedido *"Before planning, list the ways this change could go wrong."* (antes de planejar, liste o que pode dar errado). Um segundo estudo pré-registrado testou só essa frase, em dois modelos Claude: a cobertura subiu de **46% para 58%** sobre um simples "Plan this change." Contra listas pedidas com outras palavras, o ganho foi menor: de 4 a 9 pontos com os dois modelos somados, dependendo da conferência. Não foi medido se listar mais riscos leva a um código melhor. [Estudo 1](benchmark/study-2026-11/) · [Estudo 2](benchmark/study-2026-11b/).
+> **Medido: o protocolo completo do ASP não superou um pedido de uma frase.** Num estudo pré-registrado, o `/asp --standard` cobriu menos riscos das listas de referência escritas por modelos do que o Claude Code simples com o pedido *"Before planning, list the ways this change could go wrong."* (antes de planejar, liste o que pode dar errado). Um segundo estudo pré-registrado testou só essa frase, em dois modelos Claude: a cobertura subiu de **46% para 58%** sobre um simples "Plan this change." Contra listas pedidas com outras palavras, o ganho foi menor: de 4 a 9 pontos com os dois modelos em conjunto, dependendo da conferência. Não foi medido se listar mais riscos leva a um código melhor. [Estudo 1](benchmark/study-2026-11/) · [Estudo 2](benchmark/study-2026-11b/).
 
 ## Os artigos
 
@@ -63,7 +63,7 @@ Os três são relatórios técnicos, sem revisão por pares, cada um com registr
 1. **Um protocolo de planejamento que você pode instalar.** Treze fases: pesquisa, um pre-mortem de Klein forçado através dos 14 modos de falha multiagente do MAST, um subagente validador independente, um contrato de tarefas com testes de aceitação e uma aprovação final das entregas. Doze "Iron Laws" impedem o agente de pular etapas.
 2. **Uma falha medida em um padrão comum de harness.** O `claude -p` retorna exit 0 diante de uma recusa cortês. A medição, suas quatro leituras e uma receita de parsing defensivo estão em [`paper/i18n/graceful-refusals.pt-BR.md`](paper/i18n/graceful-refusals.pt-BR.md); a receita está embutida na fase de execução da skill.
 3. **Um teste pré-registrado do próprio protocolo, relatado como saiu.** Três condições, seis repositórios fixados, listas de referência e juízes cegos de outros fornecedores, cada rodada e cada veredito encadeados num registro de hashes com prova no OpenTimestamps. O protocolo perdeu para um pedido de uma frase; a frase é o achado, e um segundo estudo pré-registrado a confirmou em dois modelos e doze repositórios novos. Veja [Resultados](#resultados).
-4. **Cada número calculado como um teste.** O `python run_all.py` re-deriva os números a partir de dados versionados, verifica cada um por asserção e sela código, testes, dados e resultados sob um único hash de cadeia SHA-256.
+4. **Cada número calculado como um teste.** O `python run_all.py` re-deriva os números a partir de dados versionados, verifica cada um por asserção e sela código, testes, dados e resultados sob um único hash de cadeia SHA-256, direto ou por meio de um registro selado.
 
 ## Em resumo
 
@@ -249,7 +249,7 @@ python3 make_provenance.py --verify
 python3 benchmark/study-2026-11b/ledger.py verify
 ```
 
-Ele precisa apenas da biblioteca padrão. A CI o executa antes de instalar qualquer coisa e depois executa o `run_all.py` em Python 3.11 e 3.12.
+Os dois precisam apenas da biblioteca padrão. A CI executa o primeiro antes de instalar qualquer coisa e depois executa o `run_all.py` em Python 3.11 e 3.12.
 
 <a id="install"></a>
 
@@ -259,10 +259,10 @@ Ele precisa apenas da biblioteca padrão. A CI o executa antes de instalar qualq
 .claude-plugin/        marketplace manifest (points at the plugin folder)
 plugins/anticipating-shadow-points/
                        the plugin itself, and all that an install copies: skill (protocol, Iron Laws,
-                       templates, 5 evals), /asp command, icon, README, LICENSE. No code
+                       templates, 5 evals), /asp command, icon, README, LICENSE. No executable files
 colab/                 replication.ipynb: confere o selo e replica no navegador (Google Colab)
 paper/                 the three papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
-analysis/              derivation of every computed number, figures, redacted extractor
+analysis/              derivation of output/results.json, figures, redacted extractor
 data/                  July 2026 redacted extract, labels, codebook
 tests/                 paper-number and determinism tests; iron-law-11/ holds the May 2026 run
 tests_readme/          abertura do README contra os resultados versionados; fora do selo
@@ -351,5 +351,7 @@ Código sob [MIT](LICENSE). Artigos, figuras, dados e prosa sob [CC BY 4.0](LICE
 - Cemri, M., et al. (2025). *Why do multi-agent LLM systems fail?* arXiv:2503.13657. https://arxiv.org/abs/2503.13657
 - Avizienis, A., Laprie, J.-C., Randell, B., & Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. *IEEE TDSC*, 1(1), 11–33. https://doi.org/10.1109/TDSC.2004.2
 - Huang, J., et al. (2024). Large language models cannot self-correct reasoning yet. *ICLR 2024*. https://arxiv.org/abs/2310.01798
+
+---
 
 As versões 1.0.0 a 1.0.3 (maio de 2026) fizeram afirmações que a versão 2.0.0 retira; cada uma está listada no [CHANGELOG](CHANGELOG.md).

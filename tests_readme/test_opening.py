@@ -99,3 +99,10 @@ def test_integrity_names_the_folders_outside_the_seal(lang: str) -> None:
         files = [p.relative_to(ROOT).as_posix() for p in (STUDY / name).rglob("*.json")]
         assert set(files) - sealed
         assert f"`{name}/`" in text
+
+
+def test_the_english_page_states_both_limits() -> None:
+    """The canonical page keeps the two limits in words, not only in numbers."""
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "are in Portuguese, which the English-only detector cannot see" in text
+    assert "of study 2) are outside it, except two files" in text
