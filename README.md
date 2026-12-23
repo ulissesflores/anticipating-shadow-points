@@ -37,14 +37,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/plan-card-dark.svg">
-  <img src="assets/brand/plan-card-light.svg" width="100%" alt="The eight shadow points of the recorded run and the riskiest one">
+  <img src="assets/brand/plan-card-light.svg" width="100%" alt="The ten shadow points of the recorded run and the riskiest one">
 </picture>
 <p align="center"><sub>Recorded live: ASP installed from its marketplace into a fresh Claude Code config, then run on the official FastAPI full-stack template (248 files). The three-minute wait plays 13× faster, as the badge shows, and idle pauses in the install are shortened; nothing is replayed. <a href="assets/demo/live/">How it was recorded</a>.</sub></p>
 
 > [!IMPORTANT]
 > **Finding: exit 0 is not success.** On a suite of 50 prompts built to provoke refusals, `claude -p` returned exit code 0 on graceful declines, with no refusal flag in the JSON envelope: **9 to 30** of the 50 runs, depending on the snapshot and on how a decline is counted. A shell wrapper that trusts `$?` reads them as success. The suite does not measure how often this happens in real use.
 >
-> **Measured: ASP's full protocol did not beat a one-sentence request.** In a pre-registered study, `/asp --standard` covered fewer of the risks in model-written reference lists than plain Claude Code asked *"Before planning, list the ways this change could go wrong."* A second pre-registered study tested that sentence alone, on two Claude models: coverage rose from **46% to 58%** over a plain "Plan this change." Against lists asked for in other words, the gain was smaller: 4 to 9 points, depending on the check. Whether listing more risks leads to better code was not measured. [Study 1](benchmark/study-2026-11/) · [Study 2](benchmark/study-2026-11b/).
+> **Measured: ASP's full protocol did not beat a one-sentence request.** In a pre-registered study, `/asp --standard` covered fewer of the risks in model-written reference lists than plain Claude Code asked *"Before planning, list the ways this change could go wrong."* A second pre-registered study tested that sentence alone, on two Claude models: coverage rose from **46% to 58%** over a plain "Plan this change." Against lists asked for in other words, the gain was smaller: 4 to 9 points with the two models pooled, depending on the check. Whether listing more risks leads to better code was not measured. [Study 1](benchmark/study-2026-11/) · [Study 2](benchmark/study-2026-11b/).
 
 ## The papers
 
@@ -70,7 +70,7 @@ All three are technical reports, not peer-reviewed, each with its own Zenodo rec
 | What it is | Claude Code plugin (skill + `/asp` command), plus a Python replication layer |
 | Install | `claude plugin marketplace add ulissesflores/anticipating-shadow-points` |
 | Runtime needs | Claude Code, `bash`, `jq` |
-| Replication needs | Python 3.11+, `matplotlib`, `pytest`; no model calls, about 10 seconds |
+| Replication needs | Python 3.11+, `matplotlib`, `pytest`; no model calls, under a minute |
 | Evidence | 2 × 50 `claude -p` transcripts (May and July 2026); 90 preserved trials of the 2026-11 ASP study and 240 of the 2026-11b study, with both judges' verdicts |
 | Permissions | The skill never sets a permission mode; the optional `--goal` child session runs under your own settings |
 | What an install copies | Only [`plugins/anticipating-shadow-points/`](plugins/anticipating-shadow-points/): Markdown, an SVG icon and the licence. No hooks, scripts, MCP servers or telemetry |
@@ -101,6 +101,8 @@ Three ways to install:
 | Plugin marketplace (recommended) | the two commands above | `/anticipating-shadow-points:asp` |
 | Session only, from a clone | `claude --plugin-dir /path/to/anticipating-shadow-points/plugins/anticipating-shadow-points` | `/anticipating-shadow-points:asp` |
 | Standalone script | `./scripts/verify.sh --pre-install && ./scripts/install.sh` | `/asp` |
+
+The check that comes before the standalone install needs PyYAML.
 
 <details>
 <summary><b>Troubleshooting</b></summary>
@@ -134,12 +136,12 @@ results -> output/results.json | July author 20/50, codebook 19/50, detector 9/5
 study -> benchmark/study-2026-11/results.json | coverage ASP 48.1%, list-what-could-go-wrong 66.3%, plain 56.0% | primary: no measurable benefit
 == study 2 results: benchmark/study-2026-11b/analyze.py results 5
 study2 -> results.json | plain 46.1%, list-what-could-go-wrong 57.5% | delta +0.114, p = 0.0001 | confirmed
-== study 2 sensitivity: benchmark/study-2026-11b/sensitivity.py --quiet
-study2 sensitivity -> sensitivity.json | without the 3 network-error strata: delta +0.101, p = 0.0001
+...
 == figures: analysis/make_figures.py
-figures -> output/figures (3 x PNG+SVG, plus pt-BR, es, it editions)
+figures -> output/figures (8 x PNG+SVG, plus pt-BR, es, it editions)
 == tests: -m pytest -q tests
-.................................................                        [100%]
+........................................................................ [ 60%]
+................................................                         [100%]
 == benchmark tests: -m pytest -q -o addopts= -c benchmark/pyproject.toml benchmark/tests
 ...............................                                          [100%]
 31 passed in <seconds>s
@@ -232,14 +234,15 @@ Earlier evidence, kept for the record and no longer used:
 | **Not claimed** | A base rate of silent failure in real agent traffic (the suite was built to provoke declines); that the 60% to 18% drop is a trend; that ASP improves plans or real-world outcomes (the 2026-11 study found no benefit on risk coverage); that the one-sentence effect holds beyond two Claude models, eighteen tasks and model-written reference lists, or that more risks listed means better code (not measured); that the 80%/4% fixture scores say anything about ASP |
 | **Frozen** | The transcripts and the judges' verdicts. The models that produced them cannot be pinned forever; re-running gives a new snapshot, not a replication |
 
-Versions 1.0.0 to 1.0.3 (May 2026) made claims that version 2.0.0 withdraws; each one is listed in the [CHANGELOG](CHANGELOG.md). Full method and limits: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). The study's protocol, tasks, reference lists, 90 trials, verdicts and hash ledger are in [`benchmark/study-2026-11/`](benchmark/study-2026-11/), and the confirmatory study's 240 trials are in [`benchmark/study-2026-11b/`](benchmark/study-2026-11b/). What comes next is on the [roadmap](ROADMAP.md).
+Full method and limits: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). The study's protocol, tasks, reference lists, 90 trials, verdicts and hash ledger are in [`benchmark/study-2026-11/`](benchmark/study-2026-11/), and the confirmatory study's 240 trials are in [`benchmark/study-2026-11b/`](benchmark/study-2026-11b/). What comes next is on the [roadmap](ROADMAP.md).
 
 ## Integrity
 
-`output/hash-chain.md` holds one SHA-256 `chain_hash` over five leaves: code, tests, frozen inputs, data and derived results. To check that nothing changed since it was sealed:
+`output/hash-chain.md` holds one SHA-256 `chain_hash` over five leaves: code, tests, frozen inputs, data and derived results. The verdicts and results behind the 4 to 9 points (`yardstick2/`, `addendum2/` and `addendum3/` of study 2) are outside it, except two files; their hashes are in the study's ledger, which the chain covers. To check both:
 
 ```bash
 python3 make_provenance.py --verify
+python3 benchmark/study-2026-11b/ledger.py verify
 ```
 
 It needs only the standard library. CI runs it before installing anything, then runs `run_all.py` on Python 3.11 and 3.12.
@@ -250,10 +253,10 @@ It needs only the standard library. CI runs it before installing anything, then 
 .claude-plugin/        marketplace manifest (points at the plugin folder)
 plugins/anticipating-shadow-points/
                        the plugin itself, and all that an install copies: skill (protocol, Iron Laws,
-                       templates, 5 evals), /asp command, icon, README, LICENSE. Markdown only
+                       templates, 5 evals), /asp command, icon, README, LICENSE. No code
 colab/                 replication.ipynb: verify the seal and replicate in the browser (Google Colab)
 paper/                 the three papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
-analysis/              derivation of every published number, figures, redacted extractor
+analysis/              derivation of every computed number, figures, redacted extractor
 data/                  July 2026 redacted extract, labels, codebook
 tests/                 paper-number and determinism tests; iron-law-11/ holds the May 2026 run
 tests_readme/          README opening against the committed results; outside the seal
@@ -342,3 +345,5 @@ Code under [MIT](LICENSE). Papers, figures, data and prose under [CC BY 4.0](LIC
 - Cemri, M., et al. (2025). *Why do multi-agent LLM systems fail?* arXiv:2503.13657. https://arxiv.org/abs/2503.13657
 - Avizienis, A., Laprie, J.-C., Randell, B., & Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. *IEEE TDSC*, 1(1), 11–33. https://doi.org/10.1109/TDSC.2004.2
 - Huang, J., et al. (2024). Large language models cannot self-correct reasoning yet. *ICLR 2024*. https://arxiv.org/abs/2310.01798
+
+Versions 1.0.0 to 1.0.3 (May 2026) made claims that version 2.0.0 withdraws; each one is listed in the [CHANGELOG](CHANGELOG.md).

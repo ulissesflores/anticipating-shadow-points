@@ -78,3 +78,24 @@ def test_pictures_are_in_the_language_of_the_page(lang: str) -> None:
             path = f"assets/brand/{piece}{lang.replace('.', '-')}-{theme}.svg"
             assert path in text
             assert (ROOT / path).is_file()
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_the_drop_is_explained_by_language_too(lang: str) -> None:
+    """The sentence on May and July gives the Portuguese declines the detector cannot see."""
+    text = (ROOT / f"README{lang}.md").read_text(encoding="utf-8")
+    line = next(x for x in text.splitlines() if "`stop_reason: refusal`" in x and "60%" in x)
+    assert re.findall(r"\d+", line)[:4] == ["11", "20", "60", "18"]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_integrity_names_the_folders_outside_the_seal(lang: str) -> None:
+    """A folder of study 2 that the seal leaves out is named, with the command that checks it."""
+    leaves = load(ROOT / "output" / "provenance.json")["leaves"].values()
+    sealed = {f["path"] for leaf in leaves for f in leaf["files"]}
+    text = (ROOT / f"README{lang}.md").read_text(encoding="utf-8")
+    assert "python3 benchmark/study-2026-11b/ledger.py verify" in text
+    for name in ("yardstick2", "addendum2", "addendum3"):
+        files = [p.relative_to(ROOT).as_posix() for p in (STUDY / name).rglob("*.json")]
+        assert set(files) - sealed
+        assert f"`{name}/`" in text

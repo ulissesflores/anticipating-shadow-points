@@ -545,7 +545,7 @@ def plan_card(fonts: Fonts, theme: str) -> str:
     height = box_y + 24
     frame = f'<rect width="1280" height="{height}" rx="16" fill="{t["bg"]}"/>'
     return svg(
-        1280, height, frame + "".join(body), "Eight shadow points found by a recorded /asp run"
+        1280, height, frame + "".join(body), "Ten shadow points found by a recorded /asp run"
     )
 
 

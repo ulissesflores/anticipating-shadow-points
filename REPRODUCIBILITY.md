@@ -24,7 +24,8 @@ Expected tail:
 
 ```text
 == tests: -m pytest -q tests
-.................................................                        [100%]
+........................................................................ [ 60%]
+................................................                         [100%]
 == benchmark tests: -m pytest -q -o addopts= -c benchmark/pyproject.toml benchmark/tests
 ...............................                                          [100%]
 31 passed in <seconds>s
@@ -33,10 +34,10 @@ provenance verified: chain_hash <64 hex characters, equal to output/hash-chain.m
 run_all OK: results reproduced, tests passed, provenance verified
 ```
 
-`run_all.py` runs six steps and stops at the first failure:
+`run_all.py` stops at the first failure. Its steps, in order:
 
-1. `analysis/results.py` derives `output/results.json` from the frozen inputs.
-2. `analysis/make_figures.py` renders `output/figures/` from that file.
+1. `analysis/results.py` derives `output/results.json` from the frozen inputs, and the scripts of the two 2026-11 studies derive their own results files from their committed verdicts.
+2. `analysis/make_figures.py` renders `output/figures/` from those files.
 3. `pytest tests` asserts every number the papers compute from these data (`tests/test_paper_numbers.py`, `tests/test_paper_text.py`), runs the defensive recipe printed in the Iron Law 11 note (`tests/test_recipe.py`), and checks that the derivation is deterministic and matches the committed output (`tests/test_determinism.py`).
 4. `pytest benchmark/tests` runs the benchmark package's 31 unit tests (matcher, parser, hashing, manifest, reply parsing).
 5. `make_provenance.py` rebuilds the seal.
@@ -50,11 +51,13 @@ One SHA-256 `chain_hash` over five ordered leaves. Each leaf is the hash of its 
 
 | Leaf | Contents |
 |---|---|
-| `code` | `run_all.py`, `make_provenance.py`, `analysis/*.py`, `benchmark/src/asp_benchmark/*.py`, the locked `tests/iron-law-11/scripts/analyze.py` |
+| `code` | `run_all.py`, `make_provenance.py`, `analysis/*.py`, `benchmark/src/asp_benchmark/*.py`, the locked `tests/iron-law-11/scripts/analyze.py`, the scripts at the root of the two 2026-11 studies |
 | `tests` | `tests/conftest.py`, `tests/test_*.py` |
 | `frozen_inputs` | the May 2026 `claude -p` run, the mock benchmark run (author-written fixtures), the 50 locked scenarios, the locked refusal-phrase list and seed, the five evaluation specs |
-| `data` | `data/**` (the redacted July 2026 extract, its labels and codebook) and `PREREGISTRATION.md` (so any amendment to the drafted protocols changes the seal) |
-| `results` | `output/results.json` |
+| `data` | `data/**` (the redacted July 2026 extract, its labels and codebook) and `PREREGISTRATION.md` (so any amendment to the drafted protocols changes the seal); the protocol, tasks, prompts, lists, runs, verdicts and hash ledger of the two 2026-11 studies |
+| `results` | `output/results.json`, the results files of the two studies, and `results2.json` and `sensitivity2.json` of `yardstick2/` |
+
+**Outside the seal:** in `benchmark/study-2026-11b/`, the rest of `yardstick2/` and all of `addendum2/` and `addendum3/`. The study's ledger, which is sealed, holds the hashes of the verdicts and results behind the 4 to 9 points of the README. Check them with `python3 benchmark/study-2026-11b/ledger.py verify`; the test suite runs it too.
 
 **Informational, NOT hashed:** `output/figures/*`, `requirements.lock`, the Python version and the platform. Rasterised figures differ across platforms and matplotlib versions; hashing them would make the seal fail on a reader's machine for reasons unrelated to the science. They are listed with their hashes in `output/hash-chain.md` for audit.
 

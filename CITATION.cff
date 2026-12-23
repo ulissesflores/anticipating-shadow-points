@@ -11,8 +11,9 @@ abstract: >-
   planner-executor separation, and the documented limits of intrinsic LLM
   self-correction (Huang et al., 2024; Tyen et al., 2024; Zheng et al., 2023)
   which motivate a prompt-isolated validator stage. Distributed as a Claude
-  Code plugin with three install paths. Two whitepapers in the companion
-  series document the system and an empirical characterisation of `claude -p`
+  Code plugin with three install paths. Three companion papers document
+  the system, a pre-registered study of a one-sentence pre-mortem request, and an
+  empirical characterisation of `claude -p`
   exit-code semantics under graceful refusal: over an adversarial N=50 suite on
   Claude Code 2.1.200 (session model Fable 5; the safety prompts were answered
   by Opus 4.8), 24 of 50 trials exited 0 and 12 to 20 of those were

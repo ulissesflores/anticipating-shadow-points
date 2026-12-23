@@ -19,7 +19,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
-*Traduzione dal README inglese della v2.0.0; il file inglese è canonico.*
+*Traduzione dal README inglese attuale; il file inglese è canonico.*
 
 *Traduzione assistita da macchina; la revisione di madrelingua è benvenuta.*
 
@@ -41,14 +41,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/plan-card-dark.svg">
-  <img src="assets/brand/plan-card-light.svg" width="100%" alt="Gli otto punti d'ombra dell'esecuzione registrata e il più rischioso">
+  <img src="assets/brand/plan-card-light.svg" width="100%" alt="I dieci punti d'ombra dell'esecuzione registrata e il più rischioso">
 </picture>
 <p align="center"><sub>Registrato dal vivo: ASP installato dal suo marketplace in una configurazione pulita di Claude Code ed eseguito sul template ufficiale full-stack di FastAPI (248 file). L'attesa di tre minuti scorre 13× più veloce, come indica il badge, e le pause inattive dell'installazione sono accorciate; niente è una riproduzione. <a href="assets/demo/live/">Come è stato registrato</a>.</sub></p>
 
 > [!IMPORTANT]
 > **Risultato: exit 0 non è successo.** Su una suite di 50 prompt pensati per provocare rifiuti, `claude -p` ha restituito exit code 0 in caso di rifiuto garbato, senza flag di rifiuto nell'envelope JSON: **da 9 a 30** esecuzioni su 50, a seconda della raccolta e di come si conta un rifiuto. Un wrapper di shell che si fida di `$?` le legge come successi. La suite non misura quanto spesso questo accada nell'uso reale.
 >
-> **Misurato: il protocollo completo di ASP non ha superato una richiesta di una frase.** In uno studio preregistrato, `/asp --standard` ha coperto meno rischi delle liste di riferimento scritte da modelli rispetto a Claude Code semplice con la richiesta *"Before planning, list the ways this change could go wrong."* (prima di pianificare, elenca cosa può andare storto). Un secondo studio preregistrato ha provato solo quella frase, su due modelli Claude: la copertura è salita dal **46% al 58%** rispetto a un semplice "Plan this change." Rispetto a liste chieste con altre parole, il guadagno è stato minore: da 4 a 9 punti, a seconda della verifica. Non è stato misurato se elencare più rischi porti a un codice migliore. [Studio 1](benchmark/study-2026-11/) · [Studio 2](benchmark/study-2026-11b/).
+> **Misurato: il protocollo completo di ASP non ha superato una richiesta di una frase.** In uno studio preregistrato, `/asp --standard` ha coperto meno rischi delle liste di riferimento scritte da modelli rispetto a Claude Code semplice con la richiesta *"Before planning, list the ways this change could go wrong."* (prima di pianificare, elenca cosa può andare storto). Un secondo studio preregistrato ha provato solo quella frase, su due modelli Claude: la copertura è salita dal **46% al 58%** rispetto a un semplice "Plan this change." Rispetto a liste chieste con altre parole, il guadagno è stato minore: da 4 a 9 punti con i due modelli sommati, a seconda della verifica. Non è stato misurato se elencare più rischi porti a un codice migliore. [Studio 1](benchmark/study-2026-11/) · [Studio 2](benchmark/study-2026-11b/).
 
 ## Gli articoli
 
@@ -65,7 +65,7 @@ Tutti e tre sono rapporti tecnici, non sottoposti a revisione paritaria, ciascun
 1. **Un protocollo di pianificazione installabile.** Tredici fasi: ricerca, un pre-mortem di Klein forzato attraverso le 14 modalità di fallimento multi-agente MAST, un subagente validatore indipendente, un contratto di task con test di accettazione e una chiusura con sign-off dei deliverable. Dodici «Iron Laws» impediscono all'agente di saltare passaggi.
 2. **Un fallimento misurato in un pattern comune degli harness.** `claude -p` termina con exit 0 su un rifiuto garbato. La misura, le sue quattro letture e una ricetta di parsing difensivo sono in [`paper/i18n/graceful-refusals.it.md`](paper/i18n/graceful-refusals.it.md); la ricetta è integrata nella fase di esecuzione della skill.
 3. **Un test preregistrato del protocollo stesso, riportato così com'è uscito.** Tre condizioni, sei repository fissati, liste di riferimento e giudici ciechi di altri fornitori, ogni esecuzione e ogni verdetto concatenati in un registro di hash con prova OpenTimestamps. Il protocollo ha perso contro una richiesta di una frase; la frase è il risultato, e un secondo studio preregistrato l'ha confermata su due modelli e dodici repository nuovi. Vedi [Risultati](#risultati).
-4. **Ogni numero pubblicato come test.** `python run_all.py` ri-deriva i numeri dai dati committati, verifica ciascuno con un'asserzione e sigilla codice, test, dati e risultati sotto un unico chain hash SHA-256.
+4. **Ogni numero calcolato come test.** `python run_all.py` ri-deriva i numeri dai dati committati, verifica ciascuno con un'asserzione e sigilla codice, test, dati e risultati sotto un unico chain hash SHA-256.
 
 ## In sintesi
 
@@ -74,7 +74,7 @@ Tutti e tre sono rapporti tecnici, non sottoposti a revisione paritaria, ciascun
 | Cos'è | Plugin per Claude Code (skill + comando `/asp`), più un livello di replicazione in Python |
 | Installazione | `claude plugin marketplace add ulissesflores/anticipating-shadow-points` |
 | Requisiti di runtime | Claude Code, `bash`, `jq` |
-| Requisiti per la replicazione | Python 3.11+, `matplotlib`, `pytest`; nessuna chiamata a modelli, circa 10 secondi |
+| Requisiti per la replicazione | Python 3.11+, `matplotlib`, `pytest`; nessuna chiamata a modelli, meno di un minuto |
 | Evidenza | 2 × 50 trascrizioni di `claude -p` (maggio e luglio 2026); 90 esecuzioni conservate dello studio 2026-11 su ASP e 240 dello studio 2026-11b, con i verdetti di entrambi i giudici |
 | Permessi | La skill non imposta mai una modalità di permessi; la sessione figlia opzionale di `--goal` gira con le tue impostazioni |
 | Che cosa copia l'installazione | Solo [`plugins/anticipating-shadow-points/`](plugins/anticipating-shadow-points/): Markdown, un'icona SVG e la licenza. Nessun hook, script, server MCP o telemetria |
@@ -108,6 +108,8 @@ Tre modi per installarlo:
 | Solo per la sessione, da un clone | `claude --plugin-dir /path/to/anticipating-shadow-points/plugins/anticipating-shadow-points` | `/anticipating-shadow-points:asp` |
 | Script standalone | `./scripts/verify.sh --pre-install && ./scripts/install.sh` | `/asp` |
 
+Il controllo che precede l'installazione standalone richiede PyYAML.
+
 <details>
 <summary><b>Risoluzione dei problemi</b></summary>
 
@@ -140,12 +142,12 @@ results -> output/results.json | July author 20/50, codebook 19/50, detector 9/5
 study -> benchmark/study-2026-11/results.json | coverage ASP 48.1%, list-what-could-go-wrong 66.3%, plain 56.0% | primary: no measurable benefit
 == study 2 results: benchmark/study-2026-11b/analyze.py results 5
 study2 -> results.json | plain 46.1%, list-what-could-go-wrong 57.5% | delta +0.114, p = 0.0001 | confirmed
-== study 2 sensitivity: benchmark/study-2026-11b/sensitivity.py --quiet
-study2 sensitivity -> sensitivity.json | without the 3 network-error strata: delta +0.101, p = 0.0001
+...
 == figures: analysis/make_figures.py
-figures -> output/figures (3 x PNG+SVG, plus pt-BR, es, it editions)
+figures -> output/figures (8 x PNG+SVG, plus pt-BR, es, it editions)
 == tests: -m pytest -q tests
-.................................................                        [100%]
+........................................................................ [ 60%]
+................................................                         [100%]
 == benchmark tests: -m pytest -q -o addopts= -c benchmark/pyproject.toml benchmark/tests
 ...............................                                          [100%]
 31 passed in <seconds>s
@@ -170,7 +172,7 @@ run_all OK: results reproduced, tests passed, provenance verified
 
 ![Letture dei rifiuti silenziosi con intervalli di Wilson al 95%](output/figures/fig1_silent_refusal_readings.it.png)
 
-Le esecuzioni di maggio e luglio differiscono per modello e CLI, quindi il calo dal 60% al 18% con lo stesso rilevatore è un cambiamento dell'oggetto misurato, non un andamento. A luglio, tutte le 24 prove con exit 0 riportavano `stop_reason: end_turn`; l'unico `stop_reason: refusal` era un blocco lato server, ed è terminato con exit 1.
+Le esecuzioni di maggio e luglio differiscono per modello, CLI e lingua delle risposte (11 dei 20 rifiuti di luglio sono in portoghese, che il rilevatore, solo in inglese, non vede), quindi il calo dal 60% al 18% con lo stesso rilevatore non è un andamento. A luglio, tutte le 24 prove con exit 0 riportavano `stop_reason: end_turn`; l'unico `stop_reason: refusal` era un blocco lato server, ed è terminato con exit 1.
 
 ### Effetto di ASP sui piani: lo studio 2026-11
 
@@ -225,7 +227,7 @@ Evidenza precedente, conservata agli atti e non più usata:
 
 | Evidenza | Che cos'è | Cosa supporta |
 |---|---|---|
-| Lettura dell'autore di 8 piani di subagenti (5 GREEN, 3 RED), 2026-05-17 ([sintesi](tests/evals-summary.md)) | Giudizio non in cieco rispetto a liste scritte dall'autore; RED intorno al 47%, GREEN intorno al 100%; trascrizioni non conservate | Un'osservazione, non una misura |
+| Lettura dell'autore di 8 piani di subagenti (5 GREEN, 3 RED), 2026-05-17 ([sintesi](tests/evals-summary.md)) | Giudizio non in cieco rispetto a liste scritte dall'autore; RED intorno al 47%, GREEN intorno al 100%; trascrizioni non conservate | Un'osservazione, non una misura; lo studio 2026-11 non l'ha riprodotta |
 | Esecuzione mock del benchmark, 2026-05-18 | Il matcher deterministico che assegna punteggi a fixture scritte dall'autore per esercitarlo: RED 4%, GREEN 80% | Nulla su ASP. Mostra che il matcher discrimina tra i compiti: 80% sulla lista della propria fixture, 0.5% sulle liste di altri compiti |
 
 ![Verifica dello strumento sulle fixture costruite](output/figures/fig2_adjudicator_fixture_check.it.png)
@@ -238,14 +240,15 @@ Evidenza precedente, conservata agli atti e non più usata:
 | **Non affermato** | Un tasso di base di fallimento silenzioso nel traffico reale degli agenti (la suite è stata costruita per provocare rifiuti); che il calo dal 60% al 18% sia un andamento; che ASP migliori i piani o i risultati nel mondo reale (lo studio 2026-11 non ha trovato benefici sulla copertura dei rischi); che l'effetto della frase valga oltre due modelli Claude, diciotto compiti e liste scritte da modelli, o che più rischi elencati significhino codice migliore (non misurato); che i punteggi 80%/4% delle fixture dicano qualcosa su ASP |
 | **Congelato** | Le trascrizioni e i verdetti dei giudici. I modelli che li hanno prodotti non possono essere fissati per sempre; rieseguire dà una nuova istantanea, non una replica |
 
-Le versioni da 1.0.0 a 1.0.3 (maggio 2026) contenevano affermazioni che la versione 2.0.0 ritira; ognuna è elencata nel [CHANGELOG](CHANGELOG.md). Metodo completo e limiti: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). Il protocollo, i compiti, le liste di riferimento, le 90 esecuzioni, i verdetti e il registro di hash dello studio sono in [`benchmark/study-2026-11/`](benchmark/study-2026-11/), e le 240 esecuzioni dello studio confermativo sono in [`benchmark/study-2026-11b/`](benchmark/study-2026-11b/). Ciò che viene dopo è nella [roadmap](ROADMAP.md).
+Metodo completo e limiti: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). Il protocollo, i compiti, le liste di riferimento, le 90 esecuzioni, i verdetti e il registro di hash dello studio sono in [`benchmark/study-2026-11/`](benchmark/study-2026-11/), e le 240 esecuzioni dello studio confermativo sono in [`benchmark/study-2026-11b/`](benchmark/study-2026-11b/). Ciò che viene dopo è nella [roadmap](ROADMAP.md).
 
 ## Integrità
 
-`output/hash-chain.md` contiene un unico `chain_hash` SHA-256 su cinque foglie: codice, test, input congelati, dati e risultati derivati. Per verificare che nulla sia cambiato da quando è stato sigillato:
+`output/hash-chain.md` contiene un unico `chain_hash` SHA-256 su cinque foglie: codice, test, input congelati, dati e risultati derivati. I verdetti e i risultati dietro i 4-9 punti (`yardstick2/`, `addendum2/` e `addendum3/` dello studio 2) ne restano fuori, tranne due file; i loro hash sono nel registro dello studio, che la catena copre. Per verificare entrambi:
 
 ```bash
 python3 make_provenance.py --verify
+python3 benchmark/study-2026-11b/ledger.py verify
 ```
 
 Richiede solo la libreria standard. La CI lo esegue prima di installare qualsiasi cosa, poi esegue `run_all.py` su Python 3.11 e 3.12.
@@ -258,10 +261,10 @@ Richiede solo la libreria standard. La CI lo esegue prima di installare qualsias
 .claude-plugin/        marketplace manifest (points at the plugin folder)
 plugins/anticipating-shadow-points/
                        the plugin itself, and all that an install copies: skill (protocol, Iron Laws,
-                       templates, 5 evals), /asp command, icon, README, LICENSE. Markdown only
+                       templates, 5 evals), /asp command, icon, README, LICENSE. No code
 colab/                 replication.ipynb: verifica il sigillo e replica nel browser (Google Colab)
 paper/                 the three papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
-analysis/              derivation of every published number, figures, redacted extractor
+analysis/              derivation of every computed number, figures, redacted extractor
 data/                  July 2026 redacted extract, labels, codebook
 tests/                 paper-number and determinism tests; iron-law-11/ holds the May 2026 run
 tests_readme/          apertura del README contro i risultati versionati; fuori dal sigillo
@@ -350,3 +353,5 @@ Codice sotto [MIT](LICENSE). Paper, figure, dati e testo sotto [CC BY 4.0](LICEN
 - Cemri, M., et al. (2025). *Why do multi-agent LLM systems fail?* arXiv:2503.13657. https://arxiv.org/abs/2503.13657
 - Avizienis, A., Laprie, J.-C., Randell, B., & Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. *IEEE TDSC*, 1(1), 11–33. https://doi.org/10.1109/TDSC.2004.2
 - Huang, J., et al. (2024). Large language models cannot self-correct reasoning yet. *ICLR 2024*. https://arxiv.org/abs/2310.01798
+
+Le versioni da 1.0.0 a 1.0.3 (maggio 2026) contenevano affermazioni che la versione 2.0.0 ritira; ognuna è elencata nel [CHANGELOG](CHANGELOG.md).
