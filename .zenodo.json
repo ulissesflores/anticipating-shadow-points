@@ -2,7 +2,7 @@
   "title": "ASP — Anticipating Shadow Points",
   "upload_type": "software",
   "access_right": "open",
-  "description": "A Claude Code plugin that runs a pre-mortem-first planning protocol for non-trivial engineering tasks, plus a replication layer: every measured number in the two companion papers is re-derived from committed data by run_all.py, asserted by pytest and sealed under one SHA-256 chain hash. Licences: companion software MIT; paper text, figures and data CC BY 4.0.",
+  "description": "A Claude Code plugin that runs a pre-mortem-first planning protocol for non-trivial engineering tasks, plus a replication layer: every measured number in the three companion papers is re-derived from committed data by run_all.py, asserted by pytest and sealed under one SHA-256 chain hash, directly or through a sealed ledger. Licences: companion software MIT; paper text, figures and data CC BY 4.0.",
   "creators": [
     {
       "name": "Flores, Carlos Ulisses",

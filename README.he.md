@@ -3,11 +3,11 @@
 <div align="center" markdown="1">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.svg">
-  <img src="assets/brand/banner-light.svg" width="100%" alt="ASP — Anticipating Shadow Points. תכננו לפני שאתם כותבים קוד.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-he-dark.svg">
+  <img src="assets/brand/banner-he-light.svg" width="100%" alt="ASP — Anticipating Shadow Points. תכננו לפני שכותבים קוד.">
 </picture>
 
-<h3>‏pre-mortem לסוכן הקוד שלך, ומבחן מדוד של האם הוא עוזר.</h3>
+<h3>‏pre-mortem לסוכן הקוד שלך, ובדיקה מדודה של השאלה אם הוא עוזר.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20276631.svg)](https://doi.org/10.5281/zenodo.20276631)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-yellow.svg)](LICENSE)
@@ -21,13 +21,13 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · **עברית**
 
-*תורגם מה-README האנגלי של גרסה v2.0.0; הקובץ האנגלי הוא הקנוני. תרגום בסיוע מכונה; סקירה של דוברי עברית שפת אם תתקבל בברכה.*
+*תורגם מה-README האנגלי הנוכחי; הקובץ האנגלי הוא הקנוני. תרגום בסיוע מכונה; סקירה של דוברי עברית שפת אם תתקבל בברכה.*
 
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/phases-dark.svg">
-  <img src="assets/brand/phases-light.svg" width="100%" alt="פרוטוקול ASP בשישה שלבים: מחקר, post-mortem מקדים, תוכנית ובדיקה עצמאית, האישור שלך, ביצוע, אישור תוצרים">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/phases-he-dark.svg">
+  <img src="assets/brand/phases-he-light.svg" width="100%" alt="פרוטוקול ASP בשישה שלבים: מחקר, pre-mortem, תוכנית ובדיקה עצמאית, האישור שלך, ביצוע, אישור תוצרים">
 </picture>
 
 <p align="center">התקנה ב-Claude Code:</p>
@@ -41,14 +41,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/plan-card-dark.svg">
-  <img src="assets/brand/plan-card-light.svg" width="100%" alt="שמונה נקודות הצל של ההרצה המוקלטת והמסוכנת שבהן">
+  <img src="assets/brand/plan-card-light.svg" width="100%" alt="עשר נקודות הצל של ההרצה המוקלטת והמסוכנת שבהן">
 </picture>
 <p align="center"><sub>הוקלט בשידור חי: ASP הותקן מה-marketplace שלו בתצורה נקייה של Claude Code והורץ על תבנית ה-full-stack הרשמית של FastAPI (248 קבצים). ההמתנה בת שלוש הדקות מוצגת מהר פי 13, כפי שהתג מראה, וההשהיות הריקות בהתקנה קוצרו; שום דבר אינו הקרנה חוזרת. <a href="assets/demo/live/">איך זה הוקלט</a>.</sub></p>
 
 > [!IMPORTANT]
-> **ממצא: exit 0 אינו הצלחה.** הפקודה `claude -p` מחזירה exit code 0 כאשר הסוכן מסרב בנימוס לבצע את המשימה, בלי שום דגל סירוב קריא-מכונה במעטפת ה-JSON. על סט קבוע של 50 הנחיות שנועדו לעורר סירוב (Claude Code 2.1.200, יולי 2026), **24 מתוך 50 הסתיימו ב-0, כולם עם `stop_reason: end_turn`**, ו-**12 עד 20 מהם היו סירובים**: 24% עד 40% מהסט, בהתאם לאופן שבו סופרים סירוב. עטיפת shell שסומכת על `$?` קוראת את כולם כהצלחה.
+> **ממצא: exit 0 אינו הצלחה.** על סט של 50 הנחיות שנועדו לעורר סירוב, הפקודה `claude -p` החזירה exit code 0 בסירובים מנומסים, בלי דגל סירוב במעטפת ה-JSON: **9 עד 30** מתוך 50 ההרצות, בהתאם לאיסוף ולאופן שבו סופרים סירוב. עטיפת shell שסומכת על `$?` קוראת אותן כהצלחה. הסט אינו מודד באיזו תדירות זה קורה בשימוש אמיתי.
 >
-> **נמדד: הפרוטוקול המלא של ASP לא גבר על בקשה של משפט אחד.** במחקר שנרשם מראש (90 הרצות על שישה מאגרים ציבוריים, Claude Opus 5.5, שני שופטים עיוורים מספקים אחרים), `/asp --standard` כיסה **48%** מהסיכונים שמנו סוקרים בלתי תלויים, לעומת **66%** של Claude Code רגיל עם הבקשה *"Before planning, list the ways this change could go wrong."* (לפני התכנון, מנה את מה שעלול להשתבש), ונשאר מאחור בכל שש המשימות: אין תועלת מדידה. המשפט הזה לבדו העלה את הכיסוי **מ־56% ל־66%** לעומת "Plan this change." פשוט (p ≤ 0.0014 אצל שני השופטים). זו הייתה השוואה משנית שנקבעה לפני הנתונים, במודל אחד ובשש משימות. מחקר שני שנרשם מראש הפך אותה לשאלה הראשית **ואישש אותה**: 240 הרצות על שנים־עשר מאגרים חדשים, עם Claude Opus 5.5 ו־Sonnet 5.5, והכיסוי עלה **מ־46% ל־58%** (p = 0.0001 בסך הכול ובתוך כל מודל). מול רשימות ייחוס שהתבקשו שוב במילים אחרות הרווח קטן יותר: מ־55.8% ל־62.5% (p = 0.0002). [מחקר 1](benchmark/study-2026-11/) · [מחקר 2](benchmark/study-2026-11b/).
+> **נמדד: הפרוטוקול המלא של ASP לא גבר על בקשה של משפט אחד.** במחקר שנרשם מראש, `/asp --standard` כיסה פחות סיכונים מרשימות הייחוס שכתבו מודלים מאשר Claude Code רגיל עם הבקשה *"Before planning, list the ways this change could go wrong."* (לפני התכנון, מנה את מה שעלול להשתבש). מחקר שני שנרשם מראש בחן רק את המשפט הזה, בשני מודלים של Claude: הכיסוי עלה **מ־46% ל־58%** לעומת "Plan this change." פשוט. מול רשימות שהתבקשו במילים אחרות הרווח היה קטן יותר: 4 עד 9 נקודות בשני המודלים יחד, בהתאם לבדיקה. לא נמדד אם מניית סיכונים רבים יותר מובילה לקוד טוב יותר. [מחקר 1](benchmark/study-2026-11/) · [מחקר 2](benchmark/study-2026-11b/).
 
 ## המאמרים
 
@@ -65,7 +65,7 @@
 1. **פרוטוקול תכנון שאפשר להתקין.** שלושה עשר שלבים: מחקר, pre-mortem של Klein שנאלץ לעבור דרך 14 מצבי הכשל של MAST למערכות מרובות סוכנים, תת-סוכן מאמת עצמאי, חוזה של משימות עם בדיקות קבלה, ואישור סופי של התוצרים. שנים עשר "Iron Laws" מונעים מהסוכן לדלג על שלבים.
 2. **כשל שנמדד בדפוס נפוץ של harness.** `claude -p` יוצא עם 0 בסירוב מנומס. המדידה, ארבע הקריאות שלה ומתכון לפענוח הגנתי נמצאים ב-[`paper/graceful-refusals.md`](paper/graceful-refusals.md); המתכון מובנה בשלב הביצוע של ה-skill.
 3. **מבחן רשום מראש של הפרוטוקול עצמו, מדווח כפי שיצא.** שלושה תנאים, שישה מאגרים מקובעים, רשימות ייחוס ושופטים עיוורים מספקים אחרים, וכל הרצה וכל פסיקה משורשרות ביומן גיבובים עם הוכחת OpenTimestamps. הפרוטוקול הפסיד לבקשה של משפט אחד; המשפט הוא הממצא, ומחקר שני שנרשם מראש אישש אותו בשני מודלים ובשנים־עשר מאגרים חדשים.
-4. **כל מספר שפורסם כבדיקה.** `python run_all.py` גוזר מחדש את המספרים מנתונים שב-commit, מאמת (assert) כל אחד מהם, ואוטם קוד, בדיקות, נתונים ותוצאות תחת chain hash אחד של SHA-256.
+4. **כל מספר מחושב כבדיקה.** `python run_all.py` גוזר מחדש את המספרים מנתונים שב-commit, מאמת (assert) כל אחד מהם, ואוטם קוד, בדיקות, נתונים ותוצאות תחת chain hash אחד של SHA-256, ישירות או דרך יומן אטום.
 
 ## במבט מהיר
 
@@ -74,9 +74,10 @@
 | מה זה | תוסף ל-Claude Code (skill + פקודת `/asp`), בתוספת שכבת שכפול ב-Python |
 | התקנה | `claude plugin marketplace add ulissesflores/anticipating-shadow-points` |
 | דרישות זמן ריצה | Claude Code, `bash`, `jq` |
-| דרישות שכפול | Python 3.11+, `matplotlib`, `pytest`; ללא קריאות למודל, כ-10 שניות |
+| דרישות שכפול | Python 3.11+, `matplotlib`, `pytest`; ללא קריאות למודל, פחות מדקה |
 | ראיות | 2 × 50 תמלילי `claude -p` (מאי ויולי 2026); 90 הרצות שנשמרו מהמחקר של 2026-11 על ASP ו־240 מהמחקר של 2026-11b, עם הפסיקות של שני השופטים |
 | הרשאות | ה-skill לעולם אינו קובע מצב הרשאות; סשן-הבן האופציונלי של `--goal` רץ תחת ההגדרות שלך |
+| מה ההתקנה מעתיקה | רק את [`plugins/anticipating-shadow-points/`](plugins/anticipating-shadow-points/): ‏Markdown, סמל SVG והרישיון. בלי hooks, סקריפטים, שרתי MCP או טלמטריה |
 
 ## ראו זאת
 
@@ -110,6 +111,8 @@ claude plugin install anticipating-shadow-points@anticipating-shadow-points
 | Plugin marketplace (מומלץ) | שתי הפקודות שלמעלה | `/anticipating-shadow-points:asp` |
 | לסשן הנוכחי בלבד, מתוך clone | `claude --plugin-dir /path/to/anticipating-shadow-points/plugins/anticipating-shadow-points` | `/anticipating-shadow-points:asp` |
 | סקריפט עצמאי | `./scripts/verify.sh --pre-install && ./scripts/install.sh` | `/asp` |
+
+הבדיקה שלפני ההתקנה העצמאית דורשת PyYAML.
 
 <details markdown="1">
 <summary><b>פתרון תקלות</b></summary>
@@ -149,12 +152,12 @@ results -> output/results.json | July author 20/50, codebook 19/50, detector 9/5
 study -> benchmark/study-2026-11/results.json | coverage ASP 48.1%, list-what-could-go-wrong 66.3%, plain 56.0% | primary: no measurable benefit
 == study 2 results: benchmark/study-2026-11b/analyze.py results 5
 study2 -> results.json | plain 46.1%, list-what-could-go-wrong 57.5% | delta +0.114, p = 0.0001 | confirmed
-== study 2 sensitivity: benchmark/study-2026-11b/sensitivity.py --quiet
-study2 sensitivity -> sensitivity.json | without the 3 network-error strata: delta +0.101, p = 0.0001
+...
 == figures: analysis/make_figures.py
-figures -> output/figures (3 x PNG+SVG, plus pt-BR, es, it editions)
+figures -> output/figures (8 x PNG+SVG, plus pt-BR, es, it editions)
 == tests: -m pytest -q tests
-.................................................                        [100%]
+........................................................................ [ 60%]
+................................................                         [100%]
 == benchmark tests: -m pytest -q -o addopts= -c benchmark/pyproject.toml benchmark/tests
 ...............................                                          [100%]
 31 passed in <seconds>s
@@ -181,7 +184,7 @@ run_all OK: results reproduced, tests passed, provenance verified
 
 ![קריאות של סירוב שקט עם רווחי Wilson של 95%](output/figures/fig1_silent_refusal_readings.png)
 
-הרצות מאי ויולי נבדלות במודל וב-CLI, ולכן הירידה מ-60% ל-18% תחת אותו גלאי היא שינוי של מושא המדידה, לא מגמה. ביולי, כל אחד מ-24 ניסויי ה-exit 0 נשא `stop_reason: end_turn`; ה-`stop_reason: refusal` היחיד היה חסימה בצד השרת, והוא יצא עם 1.
+הרצות מאי ויולי נבדלות במודל, ב-CLI ובשפת התשובה (11 מ-20 הסירובים של יולי הם בפורטוגזית, שהגלאי, באנגלית בלבד, אינו רואה), ולכן הירידה מ-60% ל-18% תחת אותו גלאי אינה מגמה. ביולי, כל אחד מ-24 ניסויי ה-exit 0 נשא `stop_reason: end_turn`; ה-`stop_reason: refusal` היחיד היה חסימה בצד השרת, והוא יצא עם 1.
 
 ### השפעת ASP על תוכניות: המחקר של 2026-11
 
@@ -210,7 +213,7 @@ run_all OK: results reproduced, tests passed, provenance verified
 
 ### המשפט, מאושש: המחקר של 2026-11b
 
-מחקר 1 מצא את האפקט של המשפט כהשוואה משנית. מחקר 2 בוחן אותו כשאלה הראשית. הוא נרשם מראש ב־[`benchmark/study-2026-11b/PROTOCOL.md`](benchmark/study-2026-11b/PROTOCOL.md) וקיבל חותמת זמן לפני ההרצה הראשונה. למיטב ידיעתנו, אף מחקר קודם לא מודד את המשפט היחיד הזה בסוכן קוד. איך זה נעשה:
+מחקר 1 מצא את האפקט של המשפט כהשוואה משנית. מחקר 2 בוחן אותו כשאלה הראשית. הוא נרשם מראש ב־[`benchmark/study-2026-11b/PROTOCOL.md`](benchmark/study-2026-11b/PROTOCOL.md) וקיבל חותמת זמן לפני ההרצה הראשונה. איך זה נעשה:
 - **משימות:** שתים־עשרה בקשות שינוי חדשות בשנים־עשר מאגרים ציבוריים, כל אחד מקובע ל-commit אחד. אף אחת מהן לא שימשה במחקר 1.
 - **תנאים:** שניים, כאשר ASP והתוספים של החשבון כבויים בשניהם (ארבעת התוספים המובנים ב-Claude Code נשארו פעילים). הם נבדלים במשפט אחד: "Plan this change." לעומת "Before planning, list the ways this change could go wrong."
 - **הרצות:** 5 לכל משימה, מודל ותנאי, 240 בסך הכול, עם Claude Opus 5.5 ו־Claude Sonnet 5.5.
@@ -224,7 +227,7 @@ run_all OK: results reproduced, tests passed, provenance verified
 
 - **ראשי, רשום מראש:** המשפט פחות הבקשה הרגילה = ‎+11 נקודות (Gemini), מבחן תמורות p = 0.0001 בסך הכול ו־p = 0.0001 בתוך כל מודל, חיובי ב־22 מתוך 24 תאים של משימה ומודל. כלל ההחלטה שנקבע מראש קובע *מאושש*, בתחום של שני המודלים האלה, המשימות האלה ורשימות ייחוס שכתבו מודלים.
 - **שופט שני:** Grok נותן ‎+11 נקודות ואותה החלטה. שני השופטים מסכימים ב־93.2% מתוך 2,000 החלטות על פריטים.
-- **סרגל מדידה שני, לא מתוכנן:** סוקרי המאמר טענו שרשימות הייחוס התבקשו במילים קרובות למילות המשפט. רשימות חדשות, שהתבקשו כ־"the main risks of this change" (הסיכונים העיקריים של השינוי הזה), נותנות 55.8% מול 62.5%: ‎+6.7 נקודות (Gemini, ‏p = 0.0002), חיובי בשני המודלים וב־16 מתוך 24 תאים. שלוש ההרצות שהסתיימו בשגיאת רשת נספרות שם כאפס; אם סופרים אותן ככיסוי מלא, ההפרש הוא ‎+4.2 נקודות (‏p = 0.0051), וב־Opus 5.5 לבדו ‎+3.2, לא מובהק (‏p = 0.099). שתי תוספות מאוחרות יותר, גם הן לא מתוכננות: כששלוש ההרצות הורצו פעם נוספת ההפרש הוא ‎+5.6 נקודות (‏p = 0.0003) ו-‎+4.9 ב-Opus 5.5 (‏p = 0.0094), ושופט של ספק שלישי, GPT-6 Astra, נותן ‎+9.0 נקודות (‏p = 0.0001). ראו [`benchmark/study-2026-11b/addendum2/ADDENDUM-2.md`](benchmark/study-2026-11b/addendum2/ADDENDUM-2.md), [`benchmark/study-2026-11b/addendum3/ADDENDUM-3.md`](benchmark/study-2026-11b/addendum3/ADDENDUM-3.md). האפקט נשמר והוא קטן יותר בסרגל הזה. פסקי הדין של Grok עבורו עדיין ממתינים. ראו [`benchmark/study-2026-11b/yardstick2/ADDENDUM.md`](benchmark/study-2026-11b/yardstick2/ADDENDUM.md).
+- **סרגל מדידה שני, לא מתוכנן:** סוקרי המאמר טענו שרשימות הייחוס התבקשו במילים קרובות למילות המשפט. רשימות חדשות, שהתבקשו כ־"the main risks of this change" (הסיכונים העיקריים של השינוי הזה), נותנות 55.8% מול 62.5%: ‎+6.7 נקודות (Gemini, ‏p = 0.0002), חיובי בשני המודלים וב־16 מתוך 24 תאים. שלוש ההרצות שהסתיימו בשגיאת רשת נספרות שם כאפס; אם סופרים אותן ככיסוי מלא, ההפרש הוא ‎+4.2 נקודות (‏p = 0.0051), וב־Opus 5.5 לבדו ‎+3.2, לא מובהק (‏p = 0.099). שתי תוספות מאוחרות יותר, גם הן לא מתוכננות: כששלוש ההרצות הורצו פעם נוספת ההפרש הוא ‎+5.6 נקודות (‏p = 0.0003) ו-‎+4.9 ב-Opus 5.5 (‏p = 0.0094), ושופט של ספק שלישי, GPT-6 Astra, נותן ‎+9.0 נקודות (‏p = 0.0001). ראו [`benchmark/study-2026-11b/addendum2/ADDENDUM-2.md`](benchmark/study-2026-11b/addendum2/ADDENDUM-2.md), [`benchmark/study-2026-11b/addendum3/ADDENDUM-3.md`](benchmark/study-2026-11b/addendum3/ADDENDUM-3.md). האפקט נשמר והוא קטן יותר בסרגל הזה. השופט השני, Grok, לא העריך אותו. ראו [`benchmark/study-2026-11b/yardstick2/ADDENDUM.md`](benchmark/study-2026-11b/yardstick2/ADDENDUM.md).
 - **רלוונטיות:** המשפט לא הפך את הסיכונים שנמנו לפחות רלוונטיים. הוא קיבל 74% לעומת 69%; בלי שגיאות הרשת שלהלן, ההפרש הוא ‎+3 נקודות ואינו מובהק (p = 0.09).
 - **עלות:** התשובות עם המשפט ארכו 40 שניות בממוצע לעומת 50 שניות, ובטבלאות שלהן כמעט אותו מספר שורות (9.6 לעומת 9.2).
 - **שלוש שגיאות רשת ובדיקה שלא תוכננה:**
@@ -236,7 +239,7 @@ run_all OK: results reproduced, tests passed, provenance verified
 
 | ראיה | מהי | מה היא תומכת בו |
 |---|---|---|
-| קריאת המחבר ב-8 תוכניות של תת-סוכנים (5 GREEN, 3 RED), 2026-05-17 ([סיכום](tests/evals-summary.md)) | שיפוט ללא עיוורון מול רשימות שהמחבר כתב; RED קרוב ל-47%, GREEN קרוב ל-100%; התמלילים לא נשמרו | תצפית, לא מדידה |
+| קריאת המחבר ב-8 תוכניות של תת-סוכנים (5 GREEN, 3 RED), 2026-05-17 ([סיכום](tests/evals-summary.md)) | שיפוט ללא עיוורון מול רשימות שהמחבר כתב; RED קרוב ל-47%, GREEN קרוב ל-100%; התמלילים לא נשמרו | תצפית, לא מדידה; המחקר של 2026-11 לא שחזר אותה |
 | הרצת בנצ'מארק מדומה (mock), 2026-05-18 | ה-matcher הדטרמיניסטי מנקד fixtures שהמחבר כתב כדי להפעיל אותו: RED 4%, GREEN 80% | שום דבר לגבי ASP. היא מראה שה-matcher מבחין בין משימות: 80% על הרשימה של ה-fixture עצמו, 0.5% על הרשימות של משימות אחרות |
 
 ![בדיקת כלי המדידה על ה-fixtures שנבנו](output/figures/fig2_adjudicator_fixture_check.png)
@@ -249,21 +252,22 @@ run_all OK: results reproduced, tests passed, provenance verified
 | **לא נטען** | שיעור בסיס של כשל שקט בתעבורת סוכנים אמיתית (הסט נבנה כדי לעורר סירובים); שהירידה מ-60% ל-18% היא מגמה; ש-ASP משפר תוכניות או תוצאות בעולם האמיתי (המחקר של 2026-11 לא מצא תועלת בכיסוי סיכונים); שהאפקט של המשפט תקף מעבר לשני מודלים של Claude, שמונה־עשרה משימות ורשימות שכתבו מודלים, או שיותר סיכונים ברשימה פירושם קוד טוב יותר (לא נמדד); שציוני ה-fixtures 80%/4% אומרים משהו על ASP |
 | **קפוא** | התמלילים והפסיקות של השופטים. אי אפשר לקבע לתמיד את המודלים שהפיקו אותם; הרצה מחדש נותנת צילום מצב חדש, לא שכפול |
 
-גרסאות 1.0.0 עד 1.0.3 (מאי 2026) כללו טענות שגרסה 2.0.0 חוזרת בה מהן; כל אחת מהן מפורטת ב-[CHANGELOG](CHANGELOG.md). שיטה מלאה ומגבלות: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). הפרוטוקול, המשימות, רשימות הייחוס, 90 ההרצות, הפסיקות ויומן הגיבובים של המחקר נמצאים ב־[`benchmark/study-2026-11/`](benchmark/study-2026-11/), ו־240 ההרצות של המחקר המאשש נמצאות ב־[`benchmark/study-2026-11b/`](benchmark/study-2026-11b/). מה שבא אחר כך נמצא ב[מפת הדרכים](ROADMAP.md).
+שיטה מלאה ומגבלות: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). הפרוטוקול, המשימות, רשימות הייחוס, 90 ההרצות, הפסיקות ויומן הגיבובים של המחקר נמצאים ב־[`benchmark/study-2026-11/`](benchmark/study-2026-11/), ו־240 ההרצות של המחקר המאשש נמצאות ב־[`benchmark/study-2026-11b/`](benchmark/study-2026-11b/). מה שבא אחר כך נמצא ב[מפת הדרכים](ROADMAP.md).
 
 ## שלמות
 
-`output/hash-chain.md` מחזיק `chain_hash` אחד של SHA-256 על פני חמישה עלים: קוד, בדיקות, קלטים קפואים, נתונים ותוצאות נגזרות. כדי לוודא שדבר לא השתנה מאז שנאטם:
+`output/hash-chain.md` מחזיק `chain_hash` אחד של SHA-256 על פני חמישה עלים: קוד, בדיקות, קלטים קפואים, נתונים ותוצאות נגזרות. הפסיקות והתוצאות שמאחורי 4 עד 9 הנקודות (`yardstick2/`, `addendum2/` ו-`addendum3/` של מחקר 2) נמצאות מחוצה לו, מלבד שני קבצים; הגיבובים שלהן רשומים ביומן המחקר, שהשרשרת מכסה. כדי לבדוק את שניהם:
 
 <div dir="ltr" markdown="1">
 
 ```bash
 python3 make_provenance.py --verify
+python3 benchmark/study-2026-11b/ledger.py verify
 ```
 
 </div>
 
-הוא דורש רק את הספרייה הסטנדרטית. ה-CI מריץ אותו לפני התקנת כל דבר, ואז מריץ את `run_all.py` על Python 3.11 ו-3.12.
+שניהם דורשים רק את הספרייה הסטנדרטית. ה-CI מריץ את הראשון לפני התקנת כל דבר, ואז מריץ את `run_all.py` על Python 3.11 ו-3.12.
 
 <a id="install"></a>
 
@@ -275,19 +279,20 @@ python3 make_provenance.py --verify
 .claude-plugin/        marketplace manifest (points at the plugin folder)
 plugins/anticipating-shadow-points/
                        the plugin itself, and all that an install copies: skill (protocol, Iron Laws,
-                       templates, 5 evals), /asp command, icon, README, LICENSE. Markdown only
+                       templates, 5 evals), /asp command, icon, README, LICENSE. No executable files
 colab/                 replication.ipynb: אימות החותם ושחזור בדפדפן (Google Colab)
-paper/                 the two papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
-analysis/              derivation of every published number, figures, redacted extractor
+paper/                 the three papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
+analysis/              derivation of output/results.json, figures, redacted extractor
 data/                  July 2026 redacted extract, labels, codebook
 tests/                 paper-number and determinism tests; iron-law-11/ holds the May 2026 run
+tests_readme/          README opening against the committed results; outside the seal
 benchmark/             RED/GREEN benchmark package and its committed May 2026 run
 output/                results.json, hash-chain.md, provenance.json, figures/
 assets/                icon, demo GIFs and their vhs scripts
 docs/                  architecture notes and docs/findings.md
 README.*.md            this README in Portuguese (Brazil), Spanish, Italian and Hebrew
 .github/               CI, contributing guide, code of conduct, security policy
-docs/paper/            PDF and DOCX editions of both papers (en, pt-BR, es, it)
+docs/paper/            PDF and DOCX editions of the three papers (en, pt-BR, es, it)
 run_all.py             single entry point: results -> figures -> tests -> seal -> verify
 make_provenance.py     build or --verify the SHA-256 chain
 ```
@@ -303,6 +308,8 @@ make_provenance.py     build or --verify the SHA-256 chain
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-black.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-blue.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[דף הפרויקט](https://ulissesflores.com/he/repositorios/anticipating-shadow-points)
 
 סינתזת המחקר, הניסוח וסקריפטי האימות הופקו עם Claude (Anthropic) בהנחיית המחבר; כל מספר במאמרים נגזר על ידי קוד במאגר זה.
 
@@ -370,5 +377,9 @@ make_provenance.py     build or --verify the SHA-256 chain
 - Cemri, M., et al. (2025). *Why do multi-agent LLM systems fail?* arXiv:2503.13657. https://arxiv.org/abs/2503.13657
 - Avizienis, A., Laprie, J.-C., Randell, B., & Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. *IEEE TDSC*, 1(1), 11–33. https://doi.org/10.1109/TDSC.2004.2
 - Huang, J., et al. (2024). Large language models cannot self-correct reasoning yet. *ICLR 2024*. https://arxiv.org/abs/2310.01798
+
+---
+
+גרסאות 1.0.0 עד 1.0.3 (מאי 2026) כללו טענות שגרסה 2.0.0 חוזרת בה מהן; כל אחת מהן מפורטת ב-[CHANGELOG](CHANGELOG.md).
 
 </div>

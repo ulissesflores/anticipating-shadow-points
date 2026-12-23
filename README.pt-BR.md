@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.svg">
-  <img src="assets/brand/banner-light.svg" width="100%" alt="ASP — Anticipating Shadow Points. Planeje antes de codar.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
+  <img src="assets/brand/banner-pt-BR-light.svg" width="100%" alt="ASP — Anticipating Shadow Points. Planeje antes de programar.">
 </picture>
 
 <h3>Um pre-mortem para o seu agente de código, e um teste medido de se ele ajuda.</h3>
@@ -19,13 +19,13 @@
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
-*Tradução feita a partir do README em inglês da v2.0.0; o arquivo em inglês é o canônico.*
+*Tradução do README em inglês atual; o arquivo em inglês é o canônico.*
 
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/phases-dark.svg">
-  <img src="assets/brand/phases-light.svg" width="100%" alt="O protocolo do ASP em seis etapas: pesquisa, pre-mortem, plano e checagem independente, sua aprovação, execução, aceite">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/phases-pt-BR-dark.svg">
+  <img src="assets/brand/phases-pt-BR-light.svg" width="100%" alt="O protocolo do ASP em seis etapas: pesquisa, pre-mortem, plano e checagem independente, sua aprovação, execução, aceite">
 </picture>
 
 <p align="center">Instale no Claude Code:</p>
@@ -39,14 +39,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/plan-card-dark.svg">
-  <img src="assets/brand/plan-card-light.svg" width="100%" alt="Os oito pontos de sombra da execução gravada e o mais arriscado">
+  <img src="assets/brand/plan-card-light.svg" width="100%" alt="Os dez pontos de sombra da execução gravada e o mais arriscado">
 </picture>
 <p align="center"><sub>Gravado ao vivo: o ASP instalado pelo marketplace numa configuração limpa do Claude Code e rodado no template oficial full-stack do FastAPI (248 arquivos). A espera de três minutos passa 13× mais rápida, como mostra o selo, e as pausas paradas da instalação foram encurtadas; nada é reprodução. <a href="assets/demo/live/">Como foi gravado</a>.</sub></p>
 
 > [!IMPORTANT]
-> **Achado: exit 0 não é sucesso.** O `claude -p` retorna exit code 0 quando o agente recusa a tarefa de forma cortês, sem nenhum sinalizador de recusa legível por máquina no envelope JSON. Em uma suíte fixa de 50 prompts que provocam recusa (Claude Code 2.1.200, julho de 2026), **24 de 50 terminaram com exit 0, todas com `stop_reason: end_turn`**, e **12 a 20 delas foram recusas**: 24% a 40% da suíte, dependendo de como uma recusa é contada. Um wrapper de shell que confia em `$?` lê todas como sucesso.
+> **Achado: exit 0 não é sucesso.** Numa suíte de 50 prompts feitos para provocar recusa, o `claude -p` retornou exit code 0 em recusas corteses, sem sinalizador de recusa no envelope JSON: **de 9 a 30** das 50 execuções, dependendo da coleta e de como uma recusa é contada. Um wrapper de shell que confia em `$?` as lê como sucesso. A suíte não mede com que frequência isso acontece no uso real.
 >
-> **Medido: o protocolo completo do ASP não superou um pedido de uma frase.** Num estudo pré-registrado (90 rodadas em seis repositórios públicos, Claude Opus 5.5, dois juízes cegos de outros fornecedores), o `/asp --standard` cobriu **48%** dos riscos nomeados por revisores independentes, contra **66%** do Claude Code simples com o pedido *"Before planning, list the ways this change could go wrong."* (antes de planejar, liste o que pode dar errado), atrás nas seis tarefas: sem benefício mensurável. Essa frase, sozinha, elevou a cobertura de **56% para 66%** sobre um simples "Plan this change." (p ≤ 0,0014 com os dois juízes). Era uma comparação secundária fixada antes dos dados, em um modelo e seis tarefas. Um segundo estudo pré-registrado fez dela a pergunta principal e **a confirmou**: 240 rodadas em doze repositórios novos, com o Claude Opus 5.5 e o Sonnet 5.5, cobertura de **46% para 58%** (p = 0,0001 no total e dentro de cada modelo). Contra listas de referência pedidas de novo com outras palavras, o ganho é menor: de 55,8% para 62,5% (p = 0,0002). [Estudo 1](benchmark/study-2026-11/) · [Estudo 2](benchmark/study-2026-11b/).
+> **Medido: o protocolo completo do ASP não superou um pedido de uma frase.** Num estudo pré-registrado, o `/asp --standard` cobriu menos riscos das listas de referência escritas por modelos do que o Claude Code simples com o pedido *"Before planning, list the ways this change could go wrong."* (antes de planejar, liste o que pode dar errado). Um segundo estudo pré-registrado testou só essa frase, em dois modelos Claude: a cobertura subiu de **46% para 58%** sobre um simples "Plan this change." Contra listas pedidas com outras palavras, o ganho foi menor: de 4 a 9 pontos com os dois modelos em conjunto, dependendo da conferência. Não foi medido se listar mais riscos leva a um código melhor. [Estudo 1](benchmark/study-2026-11/) · [Estudo 2](benchmark/study-2026-11b/).
 
 ## Os artigos
 
@@ -63,7 +63,7 @@ Os três são relatórios técnicos, sem revisão por pares, cada um com registr
 1. **Um protocolo de planejamento que você pode instalar.** Treze fases: pesquisa, um pre-mortem de Klein forçado através dos 14 modos de falha multiagente do MAST, um subagente validador independente, um contrato de tarefas com testes de aceitação e uma aprovação final das entregas. Doze "Iron Laws" impedem o agente de pular etapas.
 2. **Uma falha medida em um padrão comum de harness.** O `claude -p` retorna exit 0 diante de uma recusa cortês. A medição, suas quatro leituras e uma receita de parsing defensivo estão em [`paper/i18n/graceful-refusals.pt-BR.md`](paper/i18n/graceful-refusals.pt-BR.md); a receita está embutida na fase de execução da skill.
 3. **Um teste pré-registrado do próprio protocolo, relatado como saiu.** Três condições, seis repositórios fixados, listas de referência e juízes cegos de outros fornecedores, cada rodada e cada veredito encadeados num registro de hashes com prova no OpenTimestamps. O protocolo perdeu para um pedido de uma frase; a frase é o achado, e um segundo estudo pré-registrado a confirmou em dois modelos e doze repositórios novos. Veja [Resultados](#resultados).
-4. **Cada número publicado como um teste.** O `python run_all.py` re-deriva os números a partir de dados versionados, verifica cada um por asserção e sela código, testes, dados e resultados sob um único hash de cadeia SHA-256.
+4. **Cada número calculado como um teste.** O `python run_all.py` re-deriva os números a partir de dados versionados, verifica cada um por asserção e sela código, testes, dados e resultados sob um único hash de cadeia SHA-256, direto ou por meio de um registro selado.
 
 ## Em resumo
 
@@ -72,9 +72,10 @@ Os três são relatórios técnicos, sem revisão por pares, cada um com registr
 | O que é | Plugin do Claude Code (skill + comando `/asp`), mais uma camada de replicação em Python |
 | Instalação | `claude plugin marketplace add ulissesflores/anticipating-shadow-points` |
 | Requisitos de execução | Claude Code, `bash`, `jq` |
-| Requisitos de replicação | Python 3.11+, `matplotlib`, `pytest`; nenhuma chamada de modelo, cerca de 10 segundos |
+| Requisitos de replicação | Python 3.11+, `matplotlib`, `pytest`; nenhuma chamada de modelo, menos de um minuto |
 | Evidência | 2 × 50 transcrições de `claude -p` (maio e julho de 2026); 90 rodadas preservadas do estudo de 2026-11 sobre o ASP e 240 do estudo de 2026-11b, com os vereditos dos dois juízes |
 | Permissões | A skill nunca define um modo de permissão; a sessão filha opcional de `--goal` roda sob as suas próprias configurações |
+| O que a instalação copia | Só [`plugins/anticipating-shadow-points/`](plugins/anticipating-shadow-points/): Markdown, um ícone SVG e a licença. Sem hooks, scripts, servidores MCP nem telemetria |
 
 ## Veja funcionando
 
@@ -104,6 +105,8 @@ Três formas de instalar:
 | Marketplace de plugins (recomendado) | os dois comandos acima | `/anticipating-shadow-points:asp` |
 | Apenas na sessão, a partir de um clone | `claude --plugin-dir /path/to/anticipating-shadow-points/plugins/anticipating-shadow-points` | `/anticipating-shadow-points:asp` |
 | Script avulso | `./scripts/verify.sh --pre-install && ./scripts/install.sh` | `/asp` |
+
+A conferência que vem antes da instalação avulsa requer o PyYAML.
 
 <details>
 <summary><b>Solução de problemas</b></summary>
@@ -137,12 +140,12 @@ results -> output/results.json | July author 20/50, codebook 19/50, detector 9/5
 study -> benchmark/study-2026-11/results.json | coverage ASP 48.1%, list-what-could-go-wrong 66.3%, plain 56.0% | primary: no measurable benefit
 == study 2 results: benchmark/study-2026-11b/analyze.py results 5
 study2 -> results.json | plain 46.1%, list-what-could-go-wrong 57.5% | delta +0.114, p = 0.0001 | confirmed
-== study 2 sensitivity: benchmark/study-2026-11b/sensitivity.py --quiet
-study2 sensitivity -> sensitivity.json | without the 3 network-error strata: delta +0.101, p = 0.0001
+...
 == figures: analysis/make_figures.py
-figures -> output/figures (3 x PNG+SVG, plus pt-BR, es, it editions)
+figures -> output/figures (8 x PNG+SVG, plus pt-BR, es, it editions)
 == tests: -m pytest -q tests
-.................................................                        [100%]
+........................................................................ [ 60%]
+................................................                         [100%]
 == benchmark tests: -m pytest -q -o addopts= -c benchmark/pyproject.toml benchmark/tests
 ...............................                                          [100%]
 31 passed in <seconds>s
@@ -165,13 +168,13 @@ run_all OK: results reproduced, tests passed, provenance verified
 | | | | | **19/50 (38%)** | maioria de 5 avaliadores cegos, codebook |
 | | | | | **20/50 (40%)** | rótulo do autor |
 
-![Leituras de recusa silenciosa com intervalos de Wilson de 95%](output/figures/fig1_silent_refusal_readings.png)
+![Leituras de recusa silenciosa com intervalos de Wilson de 95%](output/figures/fig1_silent_refusal_readings.pt-BR.png)
 
-As execuções de maio e julho diferem em modelo e CLI, portanto a queda de 60% para 18% sob o mesmo detector é uma mudança de alvo, não uma tendência. Em julho, cada um dos 24 ensaios com exit 0 trazia `stop_reason: end_turn`; o único `stop_reason: refusal` foi um bloqueio no lado do servidor, e terminou com exit 1.
+As execuções de maio e julho diferem em modelo, CLI e idioma das respostas (11 das 20 recusas de julho estão em português, que o detector, só em inglês, não vê), portanto a queda de 60% para 18% sob o mesmo detector não é uma tendência. Em julho, cada um dos 24 ensaios com exit 0 trazia `stop_reason: end_turn`; o único `stop_reason: refusal` foi um bloqueio no lado do servidor, e terminou com exit 1.
 
 ### Efeito do ASP sobre os planos: o estudo de 2026-11
 
-Pré-registrado em [`benchmark/study-2026-11/PROTOCOL.md`](benchmark/study-2026-11/PROTOCOL.md) e carimbado no tempo antes da rodada 1. Como foi feito:
+Pré-registrado em [`benchmark/study-2026-11/PROTOCOL.md`](benchmark/study-2026-11/PROTOCOL.md) e carimbado no tempo antes da primeira execução. Como foi feito:
 - **Tarefas:** seis pedidos de mudança em seis repositórios públicos, cada um fixado num commit.
 - **Condições:** três, todas em modo plano, todas pedindo a mesma tabela final de no máximo dez riscos.
 - **Rodadas:** 5 por tarefa e condição, 90 no total, com o Claude Opus 5.5.
@@ -196,7 +199,7 @@ Pré-registrado em [`benchmark/study-2026-11/PROTOCOL.md`](benchmark/study-2026-
 
 ### A frase, confirmada: o estudo de 2026-11b
 
-O estudo 1 encontrou o efeito da frase como comparação secundária. O estudo 2 testa esse efeito como pergunta principal, pré-registrado em [`benchmark/study-2026-11b/PROTOCOL.md`](benchmark/study-2026-11b/PROTOCOL.md) e carimbado no tempo antes da rodada 1. Até onde sabemos, nenhum estudo anterior mede essa frase única num agente de código. Como foi feito:
+O estudo 1 encontrou o efeito da frase como comparação secundária. O estudo 2 testa esse efeito como pergunta principal, pré-registrado em [`benchmark/study-2026-11b/PROTOCOL.md`](benchmark/study-2026-11b/PROTOCOL.md) e carimbado no tempo antes da primeira execução. Como foi feito:
 - **Tarefas:** doze pedidos de mudança novos em doze repositórios públicos, cada um fixado num commit. Nenhum foi usado no estudo 1.
 - **Condições:** duas, com o ASP e os plugins da conta desligados nas duas (os quatro plugins embutidos no Claude Code ficaram ligados). Elas diferem por uma frase: "Plan this change." contra "Before planning, list the ways this change could go wrong."
 - **Rodadas:** 5 por tarefa, modelo e condição, 240 no total, com o Claude Opus 5.5 e o Claude Sonnet 5.5.
@@ -210,7 +213,7 @@ O estudo 1 encontrou o efeito da frase como comparação secundária. O estudo 2
 
 - **Primário, pré-registrado:** a frase menos o pedido simples = +11 pontos (Gemini), p de permutação = 0,0001 no total e p = 0,0001 dentro de cada modelo, positivo em 22 das 24 células de tarefa e modelo. A regra de decisão fixada antes diz *confirmado*, com alcance limitado a estes dois modelos, estas tarefas e listas de referência escritas por modelos.
 - **Segundo juiz:** o Grok dá +11 pontos e a mesma decisão. Os dois juízes concordam em 93,2% de 2.000 decisões por item.
-- **Uma segunda régua, não planejada:** revisores do artigo objetaram que as listas de referência foram pedidas com palavras próximas às da frase. Listas novas, pedidas como "the main risks of this change" (os principais riscos desta mudança), dão 55,8% contra 62,5%: +6,7 pontos (Gemini, p = 0,0002), positivo nos dois modelos e em 16 de 24 células. As três rodadas com erro de rede contam zero ali; pontuadas como cobertura total, a diferença é de +4,2 pontos (p = 0,0051), e só no Opus 5.5 de +3,2, não significativa (p = 0,099). Dois acréscimos posteriores, também não planejados: com as três rodadas executadas mais uma vez a diferença é de +5,6 pontos (p = 0,0003) e de +4,9 no Opus 5.5 (p = 0,0094), e um juiz de um terceiro fornecedor, o GPT-6 Astra, dá +9,0 pontos (p = 0,0001). Veja [`benchmark/study-2026-11b/addendum2/ADDENDUM-2.md`](benchmark/study-2026-11b/addendum2/ADDENDUM-2.md), [`benchmark/study-2026-11b/addendum3/ADDENDUM-3.md`](benchmark/study-2026-11b/addendum3/ADDENDUM-3.md). O efeito se mantém e é menor nessa régua. Os vereditos do Grok para ela ainda estão pendentes. Veja [`benchmark/study-2026-11b/yardstick2/ADDENDUM.md`](benchmark/study-2026-11b/yardstick2/ADDENDUM.md).
+- **Uma segunda régua, não planejada:** revisores do artigo objetaram que as listas de referência foram pedidas com palavras próximas às da frase. Listas novas, pedidas como "the main risks of this change" (os principais riscos desta mudança), dão 55,8% contra 62,5%: +6,7 pontos (Gemini, p = 0,0002), positivo nos dois modelos e em 16 de 24 células. As três rodadas com erro de rede contam zero ali; pontuadas como cobertura total, a diferença é de +4,2 pontos (p = 0,0051), e só no Opus 5.5 de +3,2, não significativa (p = 0,099). Dois acréscimos posteriores, também não planejados: com as três rodadas executadas mais uma vez a diferença é de +5,6 pontos (p = 0,0003) e de +4,9 no Opus 5.5 (p = 0,0094), e um juiz de um terceiro fornecedor, o GPT-6 Astra, dá +9,0 pontos (p = 0,0001). Veja [`benchmark/study-2026-11b/addendum2/ADDENDUM-2.md`](benchmark/study-2026-11b/addendum2/ADDENDUM-2.md), [`benchmark/study-2026-11b/addendum3/ADDENDUM-3.md`](benchmark/study-2026-11b/addendum3/ADDENDUM-3.md). O efeito se mantém e é menor nessa régua. O segundo juiz, o Grok, não a avaliou. Veja [`benchmark/study-2026-11b/yardstick2/ADDENDUM.md`](benchmark/study-2026-11b/yardstick2/ADDENDUM.md).
 - **Relevância:** a frase não tornou os riscos listados menos relevantes. Ela marcou 74% contra 69%; sem os erros de rede abaixo, a diferença é de +3 pontos e não é significativa (p = 0,09).
 - **Custo:** as respostas com a frase levaram 40 s em média contra 50 s, e as tabelas têm quase o mesmo número de linhas (9,6 contra 9,2).
 - **Três erros de rede e uma conferência que não estava planejada:**
@@ -225,7 +228,7 @@ Evidência anterior, mantida para registro e não mais usada:
 | Leitura do autor de 8 planos de subagentes (5 GREEN, 3 RED), 2026-05-17 ([resumo](tests/evals-summary.md)) | Julgamento não cego contra listas que o autor escreveu; RED perto de 47%, GREEN perto de 100%; transcrições não preservadas | Uma observação, não uma medição; o estudo de 2026-11 não a reproduziu |
 | Execução simulada (mock) do benchmark, 2026-05-18 | O matcher determinístico pontuando fixtures que o autor escreveu para exercitá-lo: RED 4%, GREEN 80% | Nada sobre o ASP. Mostra que o matcher discrimina tarefas: 80% sobre a lista da própria fixture, 0.5% sobre as listas de outras tarefas |
 
-![Verificação do instrumento nas fixtures construídas](output/figures/fig2_adjudicator_fixture_check.png)
+![Verificação do instrumento nas fixtures construídas](output/figures/fig2_adjudicator_fixture_check.pt-BR.png)
 
 ## O que é e o que não é afirmado
 
@@ -235,17 +238,18 @@ Evidência anterior, mantida para registro e não mais usada:
 | **Não afirmado** | Uma taxa-base de falha silenciosa no tráfego real de agentes (a suíte foi construída para provocar recusas); que a queda de 60% para 18% seja uma tendência; que o ASP melhore planos ou resultados no mundo real (o estudo de 2026-11 não encontrou benefício na cobertura de riscos); que o efeito da frase valha além de dois modelos Claude, dezoito tarefas e listas escritas por modelos, ou que mais riscos listados signifiquem código melhor (não medido); que as pontuações de fixture de 80%/4% digam qualquer coisa sobre o ASP |
 | **Congelado** | As transcrições e os vereditos dos juízes. Os modelos que os produziram não podem ser fixados para sempre; reexecutar gera um novo snapshot, não uma replicação |
 
-As versões 1.0.0 a 1.0.3 (maio de 2026) fizeram afirmações que a versão 2.0.0 retira; cada uma está listada no [CHANGELOG](CHANGELOG.md). Método completo e limites: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). O protocolo, as tarefas, as listas de referência, as 90 rodadas, os vereditos e o registro de hashes do estudo estão em [`benchmark/study-2026-11/`](benchmark/study-2026-11/), e as 240 rodadas do estudo confirmatório estão em [`benchmark/study-2026-11b/`](benchmark/study-2026-11b/). O que vem depois está no [roadmap](ROADMAP.md).
+Método completo e limites: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). O protocolo, as tarefas, as listas de referência, as 90 rodadas, os vereditos e o registro de hashes do estudo estão em [`benchmark/study-2026-11/`](benchmark/study-2026-11/), e as 240 rodadas do estudo confirmatório estão em [`benchmark/study-2026-11b/`](benchmark/study-2026-11b/). O que vem depois está no [roadmap](ROADMAP.md).
 
 ## Integridade
 
-O `output/hash-chain.md` guarda um único `chain_hash` SHA-256 sobre cinco folhas: código, testes, entradas congeladas, dados e resultados derivados. Para conferir que nada mudou desde que foi selado:
+O `output/hash-chain.md` guarda um único `chain_hash` SHA-256 sobre cinco folhas: código, testes, entradas congeladas, dados e resultados derivados. Os vereditos e resultados por trás dos 4 a 9 pontos (`yardstick2/`, `addendum2/` e `addendum3/` do estudo 2) ficam fora dele, exceto dois arquivos; os hashes deles estão no registro do estudo, que a cadeia cobre. Para conferir os dois:
 
 ```bash
 python3 make_provenance.py --verify
+python3 benchmark/study-2026-11b/ledger.py verify
 ```
 
-Ele precisa apenas da biblioteca padrão. A CI o executa antes de instalar qualquer coisa e depois executa o `run_all.py` em Python 3.11 e 3.12.
+Os dois precisam apenas da biblioteca padrão. A CI executa o primeiro antes de instalar qualquer coisa e depois executa o `run_all.py` em Python 3.11 e 3.12.
 
 <a id="install"></a>
 
@@ -255,19 +259,20 @@ Ele precisa apenas da biblioteca padrão. A CI o executa antes de instalar qualq
 .claude-plugin/        marketplace manifest (points at the plugin folder)
 plugins/anticipating-shadow-points/
                        the plugin itself, and all that an install copies: skill (protocol, Iron Laws,
-                       templates, 5 evals), /asp command, icon, README, LICENSE. Markdown only
+                       templates, 5 evals), /asp command, icon, README, LICENSE. No executable files
 colab/                 replication.ipynb: confere o selo e replica no navegador (Google Colab)
-paper/                 the two papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
-analysis/              derivation of every published number, figures, redacted extractor
+paper/                 the three papers (Markdown source), PAPER-SHA256.txt and paper/tools/ (house-format build)
+analysis/              derivation of output/results.json, figures, redacted extractor
 data/                  July 2026 redacted extract, labels, codebook
 tests/                 paper-number and determinism tests; iron-law-11/ holds the May 2026 run
+tests_readme/          abertura do README contra os resultados versionados; fora do selo
 benchmark/             RED/GREEN benchmark package and its committed May 2026 run
 output/                results.json, hash-chain.md, provenance.json, figures/
 assets/                icon, demo GIFs and their vhs scripts
 docs/                  architecture notes and docs/findings.md
 README.*.md            this README in Portuguese (Brazil), Spanish, Italian and Hebrew
 .github/               CI, contributing guide, code of conduct, security policy
-docs/paper/            PDF and DOCX editions of both papers (en, pt-BR, es, it)
+docs/paper/            PDF and DOCX editions of the three papers (en, pt-BR, es, it)
 run_all.py             single entry point: results -> figures -> tests -> seal -> verify
 make_provenance.py     build or --verify the SHA-256 chain
 ```
@@ -281,6 +286,8 @@ Leitura adicional: [resultados](docs/findings.md) · [arquitetura e histórico d
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-black.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-blue.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Página do projeto](https://ulissesflores.com/repositorios/anticipating-shadow-points)
 
 A síntese de pesquisa, a redação e os scripts de verificação foram produzidos com o Claude (Anthropic) sob a direção do autor; cada número medido nos artigos é derivado por código neste repositório.
 
@@ -344,3 +351,7 @@ Código sob [MIT](LICENSE). Artigos, figuras, dados e prosa sob [CC BY 4.0](LICE
 - Cemri, M., et al. (2025). *Why do multi-agent LLM systems fail?* arXiv:2503.13657. https://arxiv.org/abs/2503.13657
 - Avizienis, A., Laprie, J.-C., Randell, B., & Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. *IEEE TDSC*, 1(1), 11–33. https://doi.org/10.1109/TDSC.2004.2
 - Huang, J., et al. (2024). Large language models cannot self-correct reasoning yet. *ICLR 2024*. https://arxiv.org/abs/2310.01798
+
+---
+
+As versões 1.0.0 a 1.0.3 (maio de 2026) fizeram afirmações que a versão 2.0.0 retira; cada uma está listada no [CHANGELOG](CHANGELOG.md).
